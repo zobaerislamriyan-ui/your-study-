@@ -1,0 +1,505 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Study (ইউর স্টাডি)</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f">
+<meta name="claude:search" content="A Bengali study app with a profile, NCTB book links, quizzes and timed exams, a scientific calculator, an AI teacher and a local admin panel. Green exercise-book style with bottom navigation.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#12231c;--line:#c9d9d0;--main:#0b6b4f;--on:#fff;--red:#c63d4a;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{max-width:560px;margin:auto;padding:12px 16px 0;display:flex;justify-content:space-between;align-items:flex-start}header b{display:block;font-size:22px;color:var(--main)}header small{display:block}#me{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);margin:4px 0;background:#eef5f1;color:var(--main);overflow:hidden}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}
+main{max-width:560px;margin:auto;padding:16px 16px 90px}h1,h2{margin:8px 0;line-height:1.3}
+.c{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+input,select,textarea{width:100%;margin:4px 0}button{cursor:pointer}.p{background:var(--main);color:var(--on);border-color:var(--main)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.k button{padding:9px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0;padding:10px 0;font-size:14px}
+img.a{width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+a{color:var(--main)}footer{text-align:center;margin-top:24px;font-size:14px}.ok{border-color:var(--main);border-width:2px}.no{border-color:var(--red);border-width:2px}
+.o{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.o button{border:0;background:none;padding:0;font-size:14px}.o i{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 4px;border-radius:50%;background:#eef5f1;border:2px solid var(--main);font-style:normal;font-size:30px}
+</style></head><body><header><div><b>Your Study</b></div><button aria-label="অ্যাডমিন প্যানেল" onclick="go('admin')" style="border-radius:50%;width:40px;height:40px;padding:8px;color:var(--main)"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="8" r="5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></button></header><main><div id="v"></div><footer><img src="data:image/jpeg;base64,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" alt="Zobaer Islam" width="72" height="72" style="border-radius:50%"><br>Made by Zobaer Islam</footer></main><nav id="n"></nav>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const SUB=['বাংলা','ইংরেজি','গণিত','বিজ্ঞান','বাংলাদেশ ও বিশ্বপরিচয়','আইসিটি'];
+// [subject, question, options, correct index, explanation]
+const BASE=[
+[0,'বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?',['৯','১০','১১','১২'],2,'স্বরবর্ণ ১১টি।'],
+[0,'“গীতাঞ্জলি” কাব্যগ্রন্থের রচয়িতা কে?',['কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর','জসীমউদ্‌দীন','জীবনানন্দ দাশ'],1,'রবীন্দ্রনাথ ঠাকুর এর রচয়িতা।'],
+[1,'“go” ক্রিয়ার অতীত রূপ কোনটি?',['goed','gone','went','going'],2,'Past form হলো went।'],
+[1,'“child” শব্দের বহুবচন কোনটি?',['childs','children','childes','childrens'],1,'এটি অনিয়মিত বহুবচন।'],
+[2,'১২ × ৮ = কত?',['৮৬','৯৬','১০৬','৯২'],1,'১২ × ৮ = ৯৬।'],
+[2,'ত্রিভুজের তিন কোণের সমষ্টি কত?',['৯০°','১৮০°','২৭০°','৩৬০°'],1,'সমতলীয় ত্রিভুজে সমষ্টি ১৮০°।'],
+[2,'২ একটি মৌলিক সংখ্যা।',['সত্য','মিথ্যা'],0,'২-এর উৎপাদক শুধু ১ ও ২।'],
+[3,'পানির রাসায়নিক সংকেত কী?',['CO₂','O₂','H₂O','NaCl'],2,'দুটি হাইড্রোজেন ও একটি অক্সিজেন।'],
+[3,'সূর্য পৃথিবীর চারদিকে ঘোরে।',['সত্য','মিথ্যা'],1,'পৃথিবী সূর্যের চারদিকে ঘোরে।'],
+[4,'বাংলাদেশের স্বাধীনতা দিবস কবে?',['২১ ফেব্রুয়ারি','২৬ মার্চ','১৬ ডিসেম্বর','১৪ এপ্রিল'],1,'২৬ মার্চ স্বাধীনতা দিবস।'],
+[4,'বাংলাদেশের জাতীয় ফুল কোনটি?',['গোলাপ','শাপলা','পদ্ম','বেলি'],1,'শাপলা জাতীয় ফুল।'],
+[5,'CPU-এর পূর্ণরূপ কী?',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Control Power Unit'],0,'এটি কম্পিউটারের প্রধান প্রক্রিয়াকরণ অংশ।'],
+[5,'RAM স্থায়ী মেমোরি।',['সত্য','মিথ্যা'],1,'বিদ্যুৎ গেলে RAM-এর তথ্য মুছে যায়।']];
+let S={name:'',cls:'৬',school:'',photo:'',q:[],books:[],hist:[],pw:'71213',app:'ইউর স্টাডি',theme:''},mem=true;
+try{Object.assign(S,JSON.parse(localStorage.ys||'{}'))}catch(e){mem=false}
+const save=()=>{try{localStorage.ys=JSON.stringify(S)}catch(e){alertBox('তথ্য সংরক্ষণ করা যায়নি।')}};
+const alertBox=t=>$('#v').insertAdjacentHTML('afterbegin',`<div class="c" role="alert">${esc(t)}</div>`);
+const theme=()=>S.theme&&(document.documentElement.dataset.theme=S.theme);
+const all=()=>BASE.concat(S.q),btn=(t,f,c='')=>`<button class="${c}" onclick="${f}">${t}</button>`;
+const opts=(a,sel)=>a.map((x,i)=>`<option value="${i}" ${x===sel?'selected':''}>${x}</option>`).join('');
+const CL=[...Array(12)].map((_,i)=>bn(i+1));
+let timer,Q,admin=false,ai=null;
+const V={
+home(){const h=S.hist;return `<h1>${S.photo?`<img class="a" src="${esc(S.photo)}" alt="">`:''}স্বাগতম, ${esc(S.name||'শিক্ষার্থী')}</h1><p>${esc(S.app)} — ${esc(S.cls)} শ্রেণি ${esc(S.school)}</p><div class="o"><button onclick="go('books')"><i>📚</i>NCTB বই</button><button onclick="go('guide')"><i>📖</i>গাইড</button><button onclick="go('quiz')"><i>📝</i>Quiz ও পরীক্ষা</button><button onclick="go('ai')"><i>🤖</i>AI Teacher</button><button onclick="go('calc')"><i>🧮</i>Calculator</button><button onclick="go('me')"><i>👤</i>আমার Profile</button><button onclick="go('notes')"><i>🗒️</i>আমার Note</button><button onclick="go('pomo')"><i>⏱️</i>Study Timer</button><button onclick="go('rt')"><i>📅</i>পড়ার Routine</button></div>
+<h2>অগ্রগতি ও ফলাফল</h2><div class="c">মোট পরীক্ষা: ${bn(h.length)}<br>গড় নম্বর: ${bn(h.length?Math.round(h.reduce((a,x)=>a+x.p,0)/h.length):0)}%</div>
+${h.slice(-5).reverse().map(x=>`<div class="c">${esc(x.s)}: ${bn(x.p)}% <small>(${esc(x.d)})</small><progress max="100" value="${+x.p}" style="width:100%"></progress></div>`).join('')||'<p>এখনও কোনো ফলাফল নেই। একটি কুইজ দিয়ে শুরু করুন।</p>'}`},
+me(){return `<h2>আমার প্রোফাইল</h2><label>ছবি<input type="file" accept="image/*" onchange="photo(this)"></label><label>পুরো নাম<input id="nm" value="${esc(S.name)}"></label><label>শ্রেণি<select id="cl">${CL.map(c=>`<option ${c===S.cls?'selected':''}>${c}</option>`).join('')}</select></label><label>বিদ্যালয়<input id="sc" value="${esc(S.school)}"></label>${btn('সংরক্ষণ করুন','profile()','p')}`},
+books(){return `<h2>বইয়ের তাক</h2><div class="c">জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) অফিসিয়াল সাইটে গিয়ে “পাঠ্যপুস্তক” অংশ থেকে আপনার শ্রেণির বই খুলুন।<br><a href="https://nctb.gov.bd" target="_blank" rel="noopener">NCTB-এর বই খুলুন</a></div><input placeholder="যোগ করা বই খুঁজুন" oninput="list(this.value)"><div id="bl"></div>`},
+quiz(){return `<h2>কুইজ ও পরীক্ষা</h2><label>বিষয়<select id="su"><option value="-1">সব বিষয়</option>${opts(SUB)}</select></label><label>প্রশ্নসংখ্যা<select id="ct">${[10,20,30,50,100].map(n=>`<option value="${n}">${bn(n)}</option>`).join('')}</select></label><label>সময়<select id="tm"><option value="0">সময়সীমা ছাড়া</option><option value="30">প্রতি প্রশ্নে ৩০ সেকেন্ড</option><option value="60">প্রতি প্রশ্নে ৬০ সেকেন্ড</option></select></label>${btn('শুরু করুন','start()','p')}<p>এখন মোট প্রশ্ন আছে ${bn(all().length)}টি। অ্যাডমিন থেকে আরও যোগ করা যায়।</p>`},
+calc(){return `<h2>Scientific Calculator</h2><input id="ex" inputmode="none" aria-label="Expression"><div class="c" id="rs">0</div><div class="k">${'sin( cos( tan( ( ) asin( acos( atan( ^ √( log( ln( π e ! 7 8 9 ÷ % 4 5 6 × ² 1 2 3 - . 0 +'.split(' ').map(k=>btn(k,`key('${k}')`)).join('')}${btn('=','calc()','p')}${btn('⌫',"ex.value=ex.value.slice(0,-1)")}${btn('Clear',"ex.value=''")}${btn(deg?'Degree':'Radian','mode(this)')}${btn('M+','M+=last')}${btn('MR','key(String(M))')}${btn('MC','M=0')}</div><div id="hs"></div>`},
+ai(){return `<h2>এআই শিক্ষক</h2><textarea id="ak" rows="4" placeholder="প্রশ্ন লিখুন, যেমন: সালোকসংশ্লেষণ কী?"></textarea>${btn('জিজ্ঞাসা করুন','ask()','p')}<div class="c" id="an" style="white-space:pre-wrap">উত্তর এখানে দেখাবে।</div><small>এআই ভুল করতে পারে; পাঠ্যবইয়ের সাথে মিলিয়ে নিন।</small>`},
+admin(){if(!admin)return `<h2>অ্যাডমিন প্রবেশ</h2><input id="pw" type="password" placeholder="পাসওয়ার্ড">${btn('প্রবেশ করুন','login()','p')}`;
+return `<h2>অ্যাডমিন প্যানেল</h2><p>পরিবর্তন শুধু এই ডিভাইসে থাকে।</p><div class="c"><b>প্রশ্ন যোগ</b><select id="as">${opts(SUB)}</select><input id="aq" placeholder="প্রশ্ন">${[0,1,2,3].map(i=>`<input class="ao" placeholder="বিকল্প ${bn(i+1)}">`).join('')}<label>সঠিক বিকল্প<select id="ac">${opts(['১','২','৩','৪'])}</select></label><input id="ae" placeholder="ব্যাখ্যা">${btn('প্রশ্ন সংরক্ষণ','addQ()','p')}</div>
+${S.q.map((q,i)=>`<div class="c">${esc(q[1])}<br>${btn('সম্পাদনা',`editQ(${i})`)} ${btn('মুছুন',`del('q',${i})`)}</div>`).join('')}
+<div class="c"><b>সেটিংস</b><input id="an2" value="${esc(S.app)}" aria-label="অ্যাপের নাম"><input id="np" type="password" placeholder="নতুন পাসওয়ার্ড (ঐচ্ছিক)">${btn('সেটিংস সংরক্ষণ','sett()','p')}</div>
+<div class="c"><b>ব্যাকআপ</b><textarea id="bk" rows="3" placeholder="ব্যাকআপ লেখা"></textarea>${btn('ব্যাকআপ তৈরি','bk.value=JSON.stringify(S)')} ${btn('ফিরিয়ে আনুন','restore()')}</div>`}};
+function go(p){if(LINK[p]){const a=document.createElement('a');a.href=LINK[p];a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();return}clearInterval(timer);document.querySelector('footer').hidden=p!=='home';$('#v').innerHTML=V[p]();if(p==='books')list('');scrollTo(0,0)}
+function list(s){$('#bl').innerHTML=S.books.filter(b=>b.t.toLowerCase().includes(s.toLowerCase())).map(b=>`<div class="c"><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.t)}</a></div>`).join('')||'<p>কোনো বই পাওয়া যায়নি। অ্যাডমিন থেকে বইয়ের লিংক যোগ করুন।</p>'}
+function photo(i){const f=i.files[0];if(!f)return;const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.8);save();go('me')};im.onerror=()=>alertBox('ছবিটি খোলা যায়নি।');im.src=URL.createObjectURL(f)}
+function profile(){S.name=$('#nm').value.trim();S.cls=$('#cl').value;S.school=$('#sc').value.trim();save();go('home')}
+function dark(){const d=getComputedStyle(document.documentElement).colorScheme==='dark';S.theme=d?'light':'dark';theme();save()}
+function start(){const s=+$('#su').value,p=all().filter(q=>s<0||q[0]===s);for(let i=p.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}
+Q={q:p.slice(0,+$('#ct').value),a:[],i:0,s:s<0?'সব বিষয়':SUB[s]};if(!Q.q.length)return alertBox('এই বিষয়ে প্রশ্ন নেই।');Q.left=Q.q.length*$('#tm').value;show();
+if(Q.left)timer=setInterval(()=>{if(--Q.left<=0)finish();else if($('#t'))$('#t').textContent=bn(Q.left)+' সেকেন্ড বাকি'},1000)}
+function show(){const q=Q.q[Q.i];$('#v').innerHTML=`<p>প্রশ্ন ${bn(Q.i+1)}/${bn(Q.q.length)} <b id="t">${Q.left?bn(Q.left)+' সেকেন্ড বাকি':''}</b></p><h2>${esc(q[1])}</h2>${q[2].map((o,i)=>`<p><button style="width:100%" onclick="pick(${i})">${esc(o)}</button></p>`).join('')}`}
+function pick(i){Q.a[Q.i++]=i;Q.i<Q.q.length?show():finish()}
+function finish(){clearInterval(timer);const n=Q.q.filter((q,i)=>Q.a[i]===q[3]).length,p=Math.round(n/Q.q.length*100);S.hist.push({s:Q.s,p,d:new Date().toLocaleDateString('bn-BD')});save();
+$('#v').innerHTML=`<h1>${bn(n)}/${bn(Q.q.length)} (${bn(p)}%)</h1>${Q.q.map((q,i)=>`<div class="c ${Q.a[i]===q[3]?'ok':'no'}"><b>${esc(q[1])}</b><br>আপনার উত্তর: ${esc(q[2][Q.a[i]]??'দেওয়া হয়নি')}<br>সঠিক উত্তর: ${esc(q[2][q[3]])}<br>${esc(q[4])}</div>`).join('')}${btn('আবার দিন',"go('quiz')",'p')}`}
+let deg=true,M=0,last=0,H=[];
+function key(k){$('#ex').value+=k==='²'?'^2':k}
+function mode(b){deg=!deg;b.textContent=deg?'Degree':'Radian'}
+function evalx(s){const t=s.replace(/\s/g,'').match(/\d*\.?\d+(?:e[+-]\d+)?|asin|acos|atan|sin|cos|tan|log|ln|./g)||[];let i=0;const R=()=>deg?Math.PI/180:1;
+const F={sin:x=>Math.sin(x*R()),cos:x=>Math.cos(x*R()),tan:x=>Math.abs(Math.cos(x*R()))<1e-12?NaN:Math.tan(x*R()),asin:x=>Math.asin(x)/R(),acos:x=>Math.acos(x)/R(),atan:x=>Math.atan(x)/R(),log:Math.log10,ln:Math.log,'√':Math.sqrt};
+const add=()=>{let v=mul();while(t[i]==='+'||t[i]==='-')v=t[i++]==='+'?v+mul():v-mul();return v};
+const mul=()=>{let v=un();for(;;){if(t[i]==='×'){i++;v*=un()}else if(t[i]==='÷'){i++;v/=un()}else if(t[i]&&!'+-)^!%'.includes(t[i]))v*=un();else return v}};
+const un=()=>t[i]==='-'?(i++,-un()):pow();
+const pow=()=>{let v=post();return t[i]==='^'?(i++,v**un()):v};
+const post=()=>{let v=atom();while(t[i]==='!'||t[i]==='%'){if(t[i++]==='%')v/=100;else{if(v<0||v%1||v>170)return NaN;let r=1;for(;v>1;v--)r*=v;v=r}}return v};
+const atom=()=>{const x=t[i++];if(x==='('){const v=add();if(t[i]===')')i++;return v}if(x==='π')return Math.PI;if(x==='e')return Math.E;if(F[x])return F[x](atom());return /^[\d.]/.test(x)?Number(x):NaN};
+const v=add();return i<t.length?NaN:v}
+function calc(){const v=evalx($('#ex').value);if(!isFinite(v))return $('#rs').textContent='Invalid expression';last=+v.toPrecision(12);$('#rs').textContent=last;H.unshift($('#ex').value+' = '+last);$('#hs').innerHTML=H.slice(0,8).map(x=>`<p>${esc(x)}</p>`).join('')}
+async function ask(){const q=$('#ak').value.trim(),o=$('#an');if(!q)return;if(!ai){o.textContent='এই মুহূর্তে এআই শিক্ষক পাওয়া যাচ্ছে না।';return}o.textContent='ভাবছি…';
+try{await ai('তুমি বাংলাদেশের '+S.cls+' শ্রেণির শিক্ষার্থীর শিক্ষক। সহজ বাংলায়, ধাপে ধাপে উত্তর দাও, মার্কডাউন ছাড়া। প্রশ্ন: '+q,{cache:false,onText:x=>o.textContent=x.text})}catch(e){o.textContent='উত্তর পাওয়া যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।'}}
+function login(){if($('#pw').value===S.pw){admin=true;go('admin')}else alertBox('ভুল পাসওয়ার্ড।')}
+let edit=-1;
+function addQ(){const o=[...document.querySelectorAll('.ao')].map(x=>x.value.trim()),f=o.filter(x=>x),c=f.indexOf(o[+$('#ac').value]),q=$('#aq').value.trim();if(!q||f.length<2||!o[+$('#ac').value])return alertBox('প্রশ্ন, অন্তত দুটি বিকল্প ও সঠিক উত্তর দিন।');const x=[+$('#as').value,q,f,c,$('#ae').value];edit<0?S.q.push(x):S.q[edit]=x;edit=-1;save();go('admin')}
+function editQ(i){const q=S.q[i];edit=i;$('#as').value=q[0];$('#aq').value=q[1];document.querySelectorAll('.ao').forEach((x,j)=>x.value=q[2][j]||'');$('#ac').value=q[3];$('#ae').value=q[4];scrollTo(0,0)}
+function addB(){const t=$('#bt').value.trim(),u=$('#bu').value.trim();if(!t||!u.startsWith('https://'))return alertBox('নাম ও https:// লিংক দিন।');S.books.push({t,u});save();go('admin')}
+function del(k,i){S[k].splice(i,1);edit=-1;save();go('admin')}
+function sett(){S.app=$('#an2').value.trim()||S.app;S.pw=$('#np').value||S.pw;save();go('admin')}
+function restore(){try{const d=JSON.parse($('#bk').value);if(!Array.isArray(d.q)||!Array.isArray(d.books)||!Array.isArray(d.hist))throw 0;Object.assign(S,d);save();go('admin')}catch(e){alertBox('ব্যাকআপ লেখাটি সঠিক নয়।')}}
+SUB.push('ধর্ম','পদার্থবিজ্ঞান','রসায়ন','জীববিজ্ঞান','উচ্চতর গণিত','ইতিহাস','ভূগোল','পৌরনীতি','অর্থনীতি','হিসাববিজ্ঞান','ফিন্যান্স ও ব্যাংকিং','ব্যবসায় উদ্যোগ','কৃষি / গার্হস্থ্য বিজ্ঞান');
+const GR=['বিজ্ঞান','মানবিক','ব্যবসায় শিক্ষা'];
+function mine(){const c=CL.indexOf(S.cls)+1,g=S.grp||0;if(c<3)return[0,1,2];if(c<6)return[0,1,2,3,4,6];if(c<9)return[0,1,2,3,4,5,6,18];
+return c<11?[0,1,2,4,5,6,...[[7,8,9,10],[3,11,12,13],[3,15,16,17]][g]]:[0,1,5,...[[7,8,9,10],[11,12,13,14],[15,16,17]][g]]}
+const meOld=V.me;V.me=()=>meOld()+`<label>বিভাগ (৯ম–১২শ)<select onchange="S.grp=+this.value;save()">${opts(GR,GR[S.grp||0])}</select></label>`;
+V.quiz=()=>`<h2>${esc(S.cls)} শ্রেণির কুইজ</h2><label>বিষয়<select id="su"><option value="-1">সব বিষয়</option>${mine().map(i=>`<option value="${i}">${SUB[i]}</option>`).join('')}</select></label><label>প্রশ্নসংখ্যা<select id="ct">${[10,20,30,50,100].map(n=>`<option value="${n}">${bn(n)}</option>`).join('')}</select></label><label>সময়<select id="tm"><option value="0">সময়সীমা ছাড়া</option><option value="30">প্রতি প্রশ্নে ৩০ সেকেন্ড</option><option value="60">প্রতি প্রশ্নে ৬০ সেকেন্ড</option></select></label>${btn('জমা প্রশ্নে শুরু','start()','p')} ${ai?btn('AI দিয়ে নতুন প্রশ্ন','aiq()'):''}<p>জমা প্রশ্নগুলো সাধারণ অনুশীলনের, শ্রেণিভিত্তিক নয়।</p>`;
+function run(list,name){Q={q:list,a:[],i:0,s:name};Q.left=list.length*$('#tm').value;const t=Q.left;show();if(t)timer=setInterval(()=>{if(--Q.left<=0)finish();else if($('#t'))$('#t').textContent=bn(Q.left)+' সেকেন্ড বাকি'},1000)}
+start=function(){const s=+$('#su').value,m=mine(),p=all().filter(q=>s<0?m.includes(q[0]):q[0]===s);p.sort(()=>Math.random()-.5);if(!p.length)return alertBox('এই বিষয়ে এখনও প্রশ্ন নেই।');run(p.slice(0,+$('#ct').value),s<0?'সব বিষয়':SUB[s])};
+async function aiq(){const s=+$('#su').value;if(s<0)return alertBox('আগে একটি বিষয় বেছে নিন।');alertBox('প্রশ্ন তৈরি হচ্ছে…');const box=$('#su');
+try{const r=await ai.json(`বাংলাদেশের ${S.cls} শ্রেণির ${SUB[s]} বিষয়ের ১০টি নির্ভুল MCQ বাংলায় বানাও। শুধু JSON অ্যারে: [{"q":"","o":["","","",""],"c":0,"e":""}]`,{cache:false});if(!box.isConnected)return;
+run(r.filter(x=>x.q&&x.o?.[x.c]!=null).map(x=>[s,x.q,x.o,x.c,x.e+' (AI-তৈরি; বইয়ের সাথে মিলিয়ে নিন)']),SUB[s])}catch(e){alertBox('প্রশ্ন তৈরি করা যায়নি। আবার চেষ্টা করুন।')}}
+V.notes=()=>`<h2>আমার নোট</h2><select id="ns" onchange="nt.value=(S.notes||{})[this.value]||''">${mine().map(i=>`<option>${SUB[i]}</option>`).join('')}</select><textarea id="nt" rows="12" oninput="(S.notes||={})[ns.value]=this.value;save()">${esc((S.notes||{})[SUB[mine()[0]]]||'')}</textarea><small>লিখলেই সংরক্ষণ হয়।</small>`;
+let end=0,brk=false;
+const left=()=>{const s=end?Math.max(0,Math.ceil((end-Date.now())/1000)):(brk?300:1500);return bn(Math.floor(s/60))+':'+bn(String(s%60).padStart(2,'0'))};
+V.pomo=()=>`<h2>পড়ার টাইমার</h2><div class="c" style="text-align:center"><p id="pm">${brk?'বিরতি':'পড়া'}</p><h1 id="pt">${left()}</h1></div>${btn('শুরু করুন','end=Date.now()+(brk?3e5:15e5)','p')} ${btn('বন্ধ করুন',"end=0;brk=false;go('pomo')")}`;
+setInterval(()=>{if(end&&Date.now()>=end){brk=!brk;end=Date.now()+(brk?3e5:15e5);navigator.vibrate?.(500)}if($('#pt')){$('#pt').textContent=left();$('#pm').textContent=brk?'বিরতি':'পড়া'}},500);
+const DAY=['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র'];
+V.rt=()=>`<h2>পড়ার রুটিন</h2><select id="rd">${DAY.map(d=>`<option>${d}</option>`).join('')}</select><input id="rm" type="time"><input id="rs2" placeholder="বিষয়">${btn('যোগ করুন','addR()','p')}${(S.rt||[]).map((r,i)=>`<div class="c">${esc(r[0])}বার, ${esc(r[1])} — ${esc(r[2])} ${btn('মুছুন',`S.rt.splice(${i},1);save();go('rt')`)}</div>`).join('')}`;
+function addR(){const r=[$('#rd').value,$('#rm').value,$('#rs2').value.trim()];if(!r[1]||!r[2])return alertBox('সময় ও বিষয় লিখুন।');(S.rt||=[]).push(r);S.rt.sort((a,b)=>DAY.indexOf(a[0])-DAY.indexOf(b[0])||a[1].localeCompare(b[1]));save();go('rt')}
+SUB.push('সাধারণ জ্ঞান (বাংলাদেশ)');{const m0=mine;mine=()=>[...m0(),SUB.length-1];
+const g=(q,o,c)=>BASE.push([SUB.length-1,q,o,c,'সঠিক উত্তর: '+o[c]]);
+g('বাংলাদেশের রাজধানী কোনটি?',['চট্টগ্রাম','ঢাকা','খুলনা','রাজশাহী'],1);
+g('বাংলাদেশের জাতীয় পশু কোনটি?',['হাতি','হরিণ','রয়েল বেঙ্গল টাইগার','সিংহ'],2);
+g('বাংলাদেশের জাতীয় পাখি কোনটি?',['দোয়েল','কোকিল','ময়না','শালিক'],0);
+g('বাংলাদেশের জাতীয় ফল কোনটি?',['আম','লিচু','কলা','কাঁঠাল'],3);
+g('বাংলাদেশের জাতীয় মাছ কোনটি?',['রুই','ইলিশ','কাতলা','পাঙ্গাশ'],1);
+g('বাংলাদেশের জাতীয় কবি কে?',['কাজী নজরুল ইসলাম','জসীমউদ্‌দীন','রবীন্দ্রনাথ ঠাকুর','শামসুর রাহমান'],0);
+g('বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?',['কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর','লালন শাহ','অতুলপ্রসাদ সেন'],1);
+g('বাংলাদেশের মুদ্রার নাম কী?',['রুপি','ডলার','টাকা','রিয়াল'],2);
+g('বাংলাদেশে প্রশাসনিক বিভাগ কয়টি?',['৬','৭','৮','৯'],2);
+g('বাংলাদেশে জেলা কয়টি?',['৬৪','৬০','৬৮','৫৪'],0);
+g('বিজয় দিবস কবে?',['২৬ মার্চ','১৬ ডিসেম্বর','২১ ফেব্রুয়ারি','১৪ ডিসেম্বর'],1);
+g('আন্তর্জাতিক মাতৃভাষা দিবস কবে?',['১৪ এপ্রিল','২৬ মার্চ','২১ ফেব্রুয়ারি','১৭ এপ্রিল'],2);
+g('জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?',['সাভার','গাজীপুর','কুমিল্লা','রমনা'],0);
+g('পদ্মা সেতু কোন সালে চালু হয়?',['২০২০','২০২১','২০২২','২০২৩'],2);}
+const LINK={books:'https://nctb.gov.bd',guide:'https://nctb.gov.bd/pages/static-pages/69afb7aee79e59e52d1be481'};
+const DATA={
+gk:{'ইতিহাস':{'ভাষা আন্দোলনের চূড়ান্ত দিন কোনটি?':['১৯৫২ সালের ২১ ফেব্রুয়ারি।'],'মুক্তিযুদ্ধ কোন সালে হয়?':['১৯৭১ সালে, নয় মাস ধরে।']},'সংস্কৃতি':{'বাংলা নববর্ষ কবে?':['পহেলা বৈশাখ (১৪ এপ্রিল)।'],'বাংলাদেশের একটি বিখ্যাত বুনন শিল্প কী?':['জামদানি।']},'ধর্ম ও উৎসব':{'মুসলমানদের প্রধান দুটি উৎসব?':['ঈদুল ফিতর ও ঈদুল আজহা।'],'হিন্দুদের বড় উৎসব?':['দুর্গাপূজা।'],'বৌদ্ধদের বড় উৎসব?':['বুদ্ধ পূর্ণিমা।'],'খ্রিষ্টানদের বড় উৎসব?':['বড়দিন।']},'ভূগোল':{'পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন?':['সুন্দরবন (বাংলাদেশ ও ভারত জুড়ে)।'],'বাংলাদেশের তিনটি প্রধান নদী?':['পদ্মা, মেঘনা ও যমুনা।']}},
+jokes:{'স্কুল':{'দেরি':['শিক্ষক: দেরি করলে কেন?\nছাত্র: রাস্তার বোর্ডে লেখা ছিল “সামনে স্কুল, ধীরে চলুন”।'],'অঙ্ক':['শিক্ষক: তোমার কাছে ৫টা আম, আমি ২টা চাইলে কয়টা থাকবে?\nছাত্র: ৫টাই, স্যার। আমি দেব না।'],'বাড়ির কাজ':['ছাত্র: যা করিনি তার জন্য কি শাস্তি দেবেন?\nশিক্ষক: না।\nছাত্র: আমি বাড়ির কাজ করিনি।'],'ভূগোল':['শিক্ষক: নদী কোথা দিয়ে বয়?\nছাত্র: ম্যাপের নীল দাগ দিয়ে।'],'ঘুম':['শিক্ষক: ক্লাসে ঘুমাচ্ছ?\nছাত্র: না স্যার, চোখ বন্ধ করে মুখস্থ করছি।']},'পরিবার':{'ফল':['মা: রেজাল্ট কেমন?\nছেলে: পাশের বাড়ির ছেলের চেয়ে কম, আপনার প্রত্যাশার অনেক কম।'],'ফ্রিজ':['বাবা: ফ্রিজ বারবার খুলছ কেন?\nছেলে: দেখছি নতুন কিছু জন্মাল কি না।'],'পড়া':['মা: বই খুলে কী করছ?\nমেয়ে: বইকে হাওয়া খাওয়াচ্ছি।'],'দুধ':['মা: দুধ পাহারা দিতে বলেছিলাম!\nছেলে: দিয়েছি মা, ঠিক ৬টায় উথলে পড়েছে।']},'মজার':{'মাছ':['মাছ কেন স্কুলে যায় না? পানিতে বই ভিজে যায়।'],'ঘড়ি':['ঘড়ি কেন ক্লাস থেকে বের হলো? বেশি টিক টিক করছিল।'],'কলা':['ডাক্তার: কী সমস্যা?\nকলা: আমার খোসা ভালো লাগছে না।']}},
+riddle:{'প্রকৃতি':{'বন থেকে বেরোল টিয়ে, সোনার টোপর মাথায় দিয়ে।':['আনারস',1],'আকাশে থাকে, রাতে হাসে, মাসে একদিন লুকায়।':['চাঁদ',1],'পা নেই তবু চলে, মুখ নেই তবু ডাকে।':['নদী',1]},'জিনিস':{'যতই টানবে ততই ছোট হবে।':['গর্ত নয়, সিগারেট নয়—মোমবাতি জ্বালালে ছোট হয়; টানলে ছোট হয় দড়ির বাকি অংশ',1],'দাঁত আছে, কামড়ায় না।':['চিরুনি',1],'ঘর আছে, দরজা নেই।':['ডিম',1],'যত শুকায় তত ভেজে।':['গামছা',1],'হাত আছে তিনটি, মুখ একটি, দিনরাত ঘোরে।':['ঘড়ি',1]}},
+kstory:{'শিক্ষামূলক':{'ছোট্ট বীজ':['একটি বীজ ভাবত, সে খুব ছোট। বৃষ্টি এলো, রোদ এলো, সে ধৈর্য ধরে বাড়তে থাকল। একদিন সে বড় গাছ হয়ে পাখিদের ঘর দিল।\n\nমূল ভাব: ধৈর্য ধরলে ছোটও বড় হয়।'],'হারানো পেন্সিল':['মিতু একটি সুন্দর পেন্সিল কুড়িয়ে পেল। রেখে দিতে ইচ্ছে হলেও সে শিক্ষকের কাছে জমা দিল। মালিক রাফি খুশিতে তাকে বন্ধু বানাল।\n\nমূল ভাব: সততায় বন্ধুত্ব বাড়ে।']},'মজার':{'ব্যাঙের ছাতা':['এক ব্যাঙ বৃষ্টির ভয়ে কচুপাতা মাথায় দিল। পরে মনে পড়ল, সে তো পানিতেই থাকে!\n\nমূল ভাব: ভয় পাওয়ার আগে ভেবে দেখো।']}},
+lit:{'রবীন্দ্রনাথ ঠাকুর':{'কাবুলিওয়ালা':['ছোট্ট মিনির সাথে কাবুলের ফেরিওয়ালা রহমতের বন্ধুত্ব হয়। রহমত জেলে যায়; বহু বছর পর ফিরে দেখে মিনির বিয়ে। তার নিজের মেয়ের কথা মনে পড়ে।\n\nমূল ভাব: পিতৃস্নেহ দেশ ও শ্রেণির ঊর্ধ্বে।'],'ছুটি':['দুরন্ত ফটিক গ্রাম ছেড়ে কলকাতায় মামার বাড়ি যায়। অনাদর আর মায়ের অভাবে সে অসুস্থ হয়ে পড়ে এবং শেষে চিরছুটি পায়।\n\nমূল ভাব: কিশোর মনের স্নেহের প্রয়োজন।'],'পোস্টমাস্টার':['গ্রামে একা থাকা পোস্টমাস্টারকে অনাথ রতন আপন ভাবে। তিনি চলে গেলে রতন একা হয়ে যায়।\n\nমূল ভাব: মায়ার বন্ধন ও বিচ্ছেদের বেদনা।']}},
+kpoem:{'ছড়া':{'ভোরের পাখি':['ভোরের পাখি ডাকল ভাই,\nচলো সবাই পড়তে যাই।\nরোদ উঠেছে মিষ্টি হেসে,\nদিন কাটুক ভালোবেসে।'],'বৃষ্টি':['টুপটাপ বৃষ্টি পড়ে,\nমন বসে না একলা ঘরে।\nকাগজ দিয়ে নৌকা গড়ি,\nভাসাই জলে তাড়াতাড়ি।']}},
+poem:{'রবীন্দ্রনাথ ঠাকুর':{'আমাদের ছোটো নদী':['মূল ভাব: গ্রামের একটি ছোট নদী ঋতুভেদে কেমন বদলায় এবং মানুষের জীবনের সাথে কেমন মিশে থাকে।']},'কাজী নজরুল ইসলাম':{'সংকল্প':['মূল ভাব: ঘরে বন্দি না থেকে বিশ্বকে জানার অদম্য কৌতূহল ও সাহস।']},'জসীমউদ্‌দীন':{'আসমানী':['মূল ভাব: দরিদ্র মেয়ে আসমানীর কষ্টের ছবি, যা সহমর্মিতা জাগায়।']}},
+sci:{'৬':{'কোষ':{'জীবদেহের গঠন ও কাজের একক কী?':['কোষ।']},'পদার্থ':{'পদার্থের তিন অবস্থা কী?':['কঠিন, তরল ও বায়বীয়।']}},'৭':{'সালোকসংশ্লেষণ':{'উদ্ভিদ কীভাবে খাদ্য তৈরি করে?':['সূর্যালোকে ক্লোরোফিলের সাহায্যে পানি ও কার্বন ডাই-অক্সাইড থেকে গ্লুকোজ তৈরি করে, অক্সিজেন ছাড়ে।']},'তাপ':{'তাপ সঞ্চালনের পদ্ধতি কয়টি?':['তিনটি: পরিবহন, পরিচলন ও বিকিরণ।']}},'৮':{'কোষ বিভাজন':{'দেহকোষে কোন বিভাজন হয়?':['মাইটোসিস।']},'অম্ল ও ক্ষার':{'অম্ল নীল লিটমাসকে কী করে?':['লাল করে।']}},'৯':{'গতি':{'বেগের একক কী?':['মিটার/সেকেন্ড।'],'নিউটনের দ্বিতীয় সূত্র থেকে বল কত?':['F = ma।']}},'১০':{'বিদ্যুৎ':{'ওহমের সূত্র কী?':['স্থির তাপমাত্রায় V = IR।']}}}};
+let path=[],root='';
+const TITLE={gk:'সাধারণ জ্ঞান',jokes:'মজার জোকস',riddle:'ধাঁধা',kstory:'ছোটদের গল্প',lit:'বাংলা সাহিত্যিক গল্প',kpoem:'ছোটদের কবিতা',poem:'বাংলা কবিতা',sci:'বৈজ্ঞানিক প্রশ্ন'};
+function open_(r){root=r;path=r==='sci'&&DATA.sci[S.cls]?[S.cls]:[];go('tree')}
+function down(i){let n=DATA[root];path.forEach(k=>n=n[k]);path.push(Object.keys(n)[i]);go('tree')}
+V.tree=()=>{let n=DATA[root];path.forEach(k=>n=n[k]);const back=path.length?btn('← পেছনে',"path.pop();go('tree')"):'';
+if(!Array.isArray(n))return `<h2>${TITLE[root]}</h2><p>${path.map(esc).join(' › ')}</p>${back}${Object.keys(n).map((k,i)=>`<p><button style="width:100%" onclick="down(${i})">${esc(k)}</button></p>`).join('')}`;
+return `${back}<h2>${esc(path.at(-1))}</h2><div class="c" style="white-space:pre-wrap">${n[1]?`<details><summary>উত্তর দেখুন</summary>${esc(n[0])}</details>`:esc(n[0])}</div>${root==='lit'?'<a href="https://bn.wikisource.org" target="_blank" rel="noopener">মূল গল্প উইকিসংকলনে খুঁজুন</a>':''}`};
+DATA.riddle['জিনিস']['যতই জ্বলে ততই ছোট হয়।']=['মোমবাতি',1];delete DATA.riddle['জিনিস']['যতই টানবে ততই ছোট হবে।'];
+const WD='school,বিদ্যালয়|book,বই|teacher,শিক্ষক|student,শিক্ষার্থী|friend,বন্ধু|water,পানি|river,নদী|tree,গাছ|flower,ফুল|bird,পাখি|sun,সূর্য|moon,চাঁদ|sky,আকাশ|rain,বৃষ্টি|house,বাড়ি|mother,মা|father,বাবা|brother,ভাই|sister,বোন|food,খাবার|rice,ভাত|fish,মাছ|fruit,ফল|read,পড়া|write,লেখা|learn,শেখা|play,খেলা|run,দৌড়ানো|sleep,ঘুমানো|eat,খাওয়া|happy,সুখী|sad,দুঃখী|big,বড়|small,ছোট|good,ভালো|bad,খারাপ|new,নতুন|old,পুরোনো|honest,সৎ|brave,সাহসী|kind,দয়ালু|clever,চতুর|knowledge,জ্ঞান|science,বিজ্ঞান|history,ইতিহাস|country,দেশ|village,গ্রাম|city,শহর|freedom,স্বাধীনতা|language,ভাষা|health,স্বাস্থ্য|time,সময়|answer,উত্তর|question,প্রশ্ন|success,সাফল্য|effort,চেষ্টা|environment,পরিবেশ|library,গ্রন্থাগার|exam,পরীক্ষা|dream,স্বপ্ন'.split('|').map(x=>x.split(','));
+V.words=()=>{const d=Math.floor(Date.now()/864e5);return `<h2>আজকের ৫টি শব্দ</h2>${[0,1,2,3,4].map(i=>{const w=WD[(d*5+i)%WD.length];return `<div class="c"><b>${w[0]}</b> — ${w[1]}<br><small>Write a sentence with “${w[0]}”.</small></div>`}).join('')}`};
+function find(s){s=s.trim().toLowerCase();const r=s?WD.filter(w=>w[0].startsWith(s)||w[1].startsWith(s)):[];$('#dr').innerHTML=r.map(w=>`<div class="c"><b>${w[0]}</b> — ${w[1]}</div>`).join('')||(s?'<p>শব্দটি পাওয়া যায়নি।</p>':'')}
+V.dict=()=>`<h2>Dictionary</h2><input placeholder="English বা বাংলা শব্দ" oninput="find(this.value)"><div id="dr"></div><small>${bn(WD.length)}টি শব্দ আছে।</small>`;
+V.basic=()=>`<h2>Calculator</h2><input id="bx" inputmode="none" aria-label="Expression"><div class="c" id="br">0</div><div class="k" style="grid-template-columns:repeat(4,1fr)">${'7 8 9 ÷ 4 5 6 × 1 2 3 - 0 . % +'.split(' ').map(k=>btn(k,`bx.value+='${k}'`)).join('')}${btn('Clear',"bx.value='';br.textContent=0")}${btn('⌫','bx.value=bx.value.slice(0,-1)')}${btn('=',"{const v=evalx(bx.value);br.textContent=isFinite(v)?+v.toPrecision(12):'Invalid expression'}",'p')}</div>`;
+V.grid=()=>`<h2>Class Routine</h2><div style="overflow-x:auto"><table><tr><th>বার</th>${[1,2,3,4,5,6,7,8].map(i=>`<th>${bn(i)}ম ঘণ্টা</th>`).join('').replace(/২ম/,'২য়').replace(/৩ম/,'৩য়').replace(/৪ম/,'৪র্থ').replace(/৬ম/,'৬ষ্ঠ')}</tr>${DAY.slice(0,6).map((d,r)=>`<tr><th>${d}</th>${[0,1,2,3,4,5,6,7].map(c=>`<td><input style="width:90px" value="${esc((S.grid||{})[r+'-'+c]||'')}" oninput="(S.grid||={})['${r}-${c}']=this.value;save()"></td>`).join('')}</tr>`).join('')}</table></div>`;
+function plan(){const a=S.s1||'10:00',b=S.s2||'16:00';return `06:00 ঘুম থেকে ওঠা, নাশতা\n07:00 পড়া (গণিত/ইংরেজি)\n${a}–${b} ${S.school||'স্কুল'}\n${b} এর পর: খাবার ও বিশ্রাম, তারপর খেলা\n18:30 পড়া (${S.cls} শ্রেণির আজকের পাঠ)\n20:30 রাতের খাবার\n21:00 রিভিশন\n22:00 ঘুম`}
+V.daily=()=>`<h2>Daily Routine</h2><textarea rows="11" oninput="S.daily=this.value;save()">${esc(S.daily||plan())}</textarea>${btn('স্কুলের সময় অনুযায়ী নতুন করে তৈরি',"delete S.daily;save();go('daily')",'p')}`;
+let t0=0,acc=0,laps=[];
+const sw=()=>{const t=acc+(t0?Date.now()-t0:0);return new Date(t).toISOString().slice(11,22)};
+V.watch=()=>`<h2>Stopwatch</h2><h1 id="sw">${sw()}</h1>${btn('Start / Stop','if(t0){acc+=Date.now()-t0;t0=0}else t0=Date.now()','p')} ${btn('Lap',"laps.push(sw());go('watch')")} ${btn('Reset',"t0=acc=0;laps=[];go('watch')")}${laps.map((l,i)=>`<p>${i+1}. ${l}</p>`).join('')}`;
+setInterval(()=>{if(t0&&$('#sw'))$('#sw').textContent=sw()},100);
+const me2=V.me;V.me=()=>me2()+`<label>স্কুল শুরু<input type="time" value="${S.s1||'10:00'}" onchange="S.s1=this.value;save()"></label><label>স্কুল ছুটি<input type="time" value="${S.s2||'16:00'}" onchange="S.s2=this.value;save()"></label>`;
+Object.defineProperty(LINK,'books',{get:()=>({'১':'https://nctb.gov.bd/pages/static-pages/695b9adec4774958d7b708cd','৮':'https://nctb.gov.bd/pages/static-pages/695b9858c4774958d7b703d8'})[S.cls]||'https://nctb.gov.bd'});
+V.home=()=>{const h=S.hist,g=(t,a)=>`<h2>${t}</h2><div class="o">${a.map(([e,n,f])=>`<button onclick="${f}"><i>${e}</i>${n}</button>`).join('')}</div>`,p=x=>`go('${x}')`,t=x=>`open_('${x}')`;
+return `<h1>${S.photo?`<img class="a" src="${esc(S.photo)}" alt="">`:''}স্বাগতম, ${esc(S.name||'শিক্ষার্থী')}</h1>`+
+g('পড়াশোনা',[['👤','পরিচয়',p('me')],['📚','পাঠ্যপুস্তক',p('books')],['🧮','Calculator',p('basic')],['🔬','Scientific Calculator',p('calc')],['🌏','সাধারণ জ্ঞান',t('gk')],['🧪','বৈজ্ঞানিক প্রশ্ন',t('sci')],['📝','Quiz',p('quiz')],['📖','গাইড',p('guide')]])+
+g('টুলস',[['⏱️','পড়ার Timer',p('pomo')],['⌚','Stopwatch',p('watch')],['📅','Class Routine',p('grid')],['🕒','Daily Routine',p('daily')],['🔎','Dictionary',p('dict')],['🗒️','Note',p('notes')]])+
+g('বিনোদন ও সাহিত্য',[['😄','জোকস',t('jokes')],['❓','ধাঁধা',t('riddle')],['🧒','ছোটদের গল্প',t('kstory')],['📜','সাহিত্যিক গল্প',t('lit')],['🎈','ছোটদের কবিতা',t('kpoem')],['✒️','বাংলা কবিতা',t('poem')]])+`<div class="c">মোট পরীক্ষা: ${bn(h.length)}, গড় নম্বর: ${bn(h.length?Math.round(h.reduce((a,x)=>a+x.p,0)/h.length):0)}%</div>`};
+const kv=s=>s.trim().split('\n').map(l=>l.split('='));
+const addGK=(c,s)=>{const o=DATA.gk[c]||={};kv(s).forEach(([q,a])=>o[q+'?']=[a+'।'])};
+addGK('ইতিহাস',`বাংলাদেশের স্বাধীনতার ঘোষণা কবে=১৯৭১ সালের ২৬ মার্চ
+মুজিবনগর সরকার কবে শপথ নেয়=১৯৭১ সালের ১৭ এপ্রিল
+শহিদ বুদ্ধিজীবী দিবস কবে=১৪ ডিসেম্বর
+মুক্তিযুদ্ধে সেক্টর কয়টি ছিল=১১টি
+বীরশ্রেষ্ঠ কতজন=৭ জন
+পাল বংশের প্রথম রাজা কে=গোপাল
+ঢাকা প্রথম কবে বাংলার রাজধানী হয়=১৬১০ সালে
+পলাশীর যুদ্ধ কবে হয়=১৭৫৭ সালে`);
+addGK('ভূগোল',`বাংলাদেশের আয়তন কত=১,৪৭,৫৭০ বর্গকিলোমিটার
+সর্বদক্ষিণের ইউনিয়ন কোনটি=সেন্টমার্টিন
+বাংলাদেশের দক্ষিণে কী আছে=বঙ্গোপসাগর
+সবচেয়ে বড় বিভাগ কোনটি (আয়তনে)=চট্টগ্রাম
+চা বাগানের জন্য বিখ্যাত অঞ্চল=সিলেট
+সবচেয়ে বড় হাওরগুলোর একটি=হাকালুকি হাওর
+কুয়াকাটা কোন জেলায়=পটুয়াখালী
+লাউয়াছড়া বন কোন জেলায়=মৌলভীবাজার
+কাপ্তাই হ্রদ কোন জেলায়=রাঙামাটি
+কক্সবাজার কিসের জন্য বিখ্যাত=দীর্ঘ সমুদ্রসৈকত`);
+addGK('সংস্কৃতি',`জাতীয় সংগীতের প্রথম লাইন কয়টি গাওয়া হয়=প্রথম ১০ লাইন
+জাতীয় পতাকার রং কী=সবুজের মাঝে লাল বৃত্ত
+জাতীয় পতাকার অনুপাত=১০:৬
+জাতীয় গাছ কোনটি=আমগাছ
+জাতীয় খেলা কী=কাবাডি
+বাউল গানের বিখ্যাত সাধক=লালন শাহ
+রণসংগীতের রচয়িতা=কাজী নজরুল ইসলাম
+শহিদ মিনারের স্থপতি=হামিদুর রহমান
+জাতীয় স্মৃতিসৌধের স্থপতি=সৈয়দ মাইনুল হোসেন
+জাতীয় সংসদ ভবনের স্থপতি=লুই আই কান
+জাতীয় পতাকার নকশাকার (বর্তমান রূপ)=কামরুল হাসান`);
+const R=DATA.riddle['মজার']={};kv(`কোন জিনিস কাটলে বাড়ে=পুকুর
+কোন চাবি দিয়ে তালা খোলে না=কিবোর্ডের চাবি
+যার গলা আছে, মাথা নেই=বোতল
+যা তোমার, কিন্তু অন্যরা বেশি ব্যবহার করে=তোমার নাম
+ভাঙলে তবেই কাজে লাগে=ডিম
+যত বেশি নেবে তত বেশি ফেলে যাবে=পদচিহ্ন
+মুখে বললেই ভেঙে যায়=নীরবতা
+পা আছে চারটি, হাঁটে না=টেবিল
+চোখ আছে, দেখে না=সুই
+উপরে ওঠে, কখনো নামে না=বয়স
+ভেজা হলেও শরীর শুকায়=তোয়ালে
+দিনে ঘুমায়, রাতে জাগে, উল্টো হয়ে ঝোলে=বাদুড়
+সবুজ ঘরে লাল মেঝে, কালো কালো ছেলে=তরমুজ`).forEach(([q,a])=>R[q+'।']=[a,1]);
+const J=DATA.jokes['আরও জোকস']={};`শিক্ষক: “আমি পড়ি” কোন কাল?\nছাত্র: পরীক্ষার আগের রাত।
+ডাক্তার: রোজ দৌড়াবেন।\nরোগী: দৌড়াই তো, স্কুলের বাস ধরতে।
+মা: সব মিষ্টি কে খেল?\nছেলে: সবটা না মা, প্যাকেট রেখে দিয়েছি।
+শিক্ষক: পানির সংকেত?\nছাত্র: স্যার, গ্লাস দেখিয়ে দিলে হবে?
+বন্ধু: তোর ঘড়ি চলে?\nআমি: না, হাতেই থাকে।
+বাবা: অঙ্কে শূন্য!\nছেলে: স্যার বলেছেন, শূন্যের আবিষ্কার খুব বড় ঘটনা।
+শিক্ষক: দেরি কেন?\nছাত্র: স্বপ্নে ফুটবল খেলছিলাম, অতিরিক্ত সময় হলো।
+ক্রেতা: ডিম ভালো তো?\nদোকানি: মুরগিকে জিজ্ঞেস করে দেখুন।
+ভাই: রিমোট কোথায়?\nবোন: যেখানে তুমি খুঁজবে না।
+শিক্ষক: একটি অলস প্রাণীর নাম বলো।\nছাত্র: পরে বলি, স্যার?`.split('\n').reduce((a,l,i)=>(i%2?a[a.length-1]+='\n'+l:a.push(l),a),[]).forEach((t,i)=>J['জোকস '+bn(i+1)]=[t]);
+const P=DATA.kpoem['আরও ছড়া']={};kv(String.raw`মা=মায়ের হাসি ভোরের আলো,\nমায়ের কথা সবচে ভালো।
+বাবা=বাবার হাতটা ধরলে পরে,\nভয় থাকে না পথে-ঘরে।
+বই=বইয়ের পাতা খুললে ভাই,\nনতুন দেশে চলে যাই।
+গাছ=গাছ লাগাই উঠান জুড়ে,\nছায়া পাব রোদ-দুপুরে।
+নদী=নদী চলে এঁকেবেঁকে,\nদুই পাড়েরই ছবি এঁকে।
+পাখি=পাখি ওড়ে নীল আকাশে,\nগান ভেসে যায় হাওয়ার পাশে।
+ফুল=বাগান ভরে ফুটল ফুল,\nদোলে যেন কানের দুল।
+চাঁদ=চাঁদ উঠেছে বাঁশের ফাঁকে,\nজোনাকিরা আলো আঁকে।
+স্কুল=ঘণ্টা বাজে ঢং ঢং ঢং,\nস্কুলে লাগে খুশির রং।
+বন্ধু=বন্ধু মানে পাশে থাকা,\nমনের কথা খুলে রাখা।`).forEach(([t,x])=>P[t]=[x.replace('\\n','\n')]);
+WD.push(...'apple,আপেল|mango,আম|banana,কলা|milk,দুধ|egg,ডিম|cat,বিড়াল|dog,কুকুর|cow,গরু|tiger,বাঘ|elephant,হাতি|horse,ঘোড়া|goat,ছাগল|eye,চোখ|ear,কান|nose,নাক|mouth,মুখ|hand,হাত|leg,পা|head,মাথা|heart,হৃদয়|red,লাল|blue,নীল|green,সবুজ|white,সাদা|black,কালো|yellow,হলুদ|day,দিন|night,রাত|morning,সকাল|evening,সন্ধ্যা|week,সপ্তাহ|month,মাস|year,বছর|today,আজ|tomorrow,আগামীকাল|yesterday,গতকাল|table,টেবিল|chair,চেয়ার|door,দরজা|window,জানালা|pen,কলম|paper,কাগজ|road,রাস্তা|market,বাজার|farmer,কৃষক|doctor,চিকিৎসক|hot,গরম|cold,ঠান্ডা|fast,দ্রুত|slow,ধীর|strong,শক্তিশালী|weak,দুর্বল|beautiful,সুন্দর|difficult,কঠিন|easy,সহজ|true,সত্য|false,মিথ্যা|open,খোলা|close,বন্ধ করা|give,দেওয়া|take,নেওয়া|come,আসা|go,যাওয়া|see,দেখা|hear,শোনা|speak,বলা|think,চিন্তা করা|help,সাহায্য|love,ভালোবাসা|respect,সম্মান|peace,শান্তি|nature,প্রকৃতি|earth,পৃথিবী|star,তারা|cloud,মেঘ|wind,বাতাস|fire,আগুন|soil,মাটি|forest,বন|sea,সাগর|hill,পাহাড়'.split('|').map(x=>x.split(',')));
+(S.words||[]).forEach(w=>WD.unshift(w));
+find=s=>{s=s.trim().toLowerCase();const r=s?WD.filter(w=>w[0].toLowerCase().startsWith(s)||w[1].startsWith(s)):[];$('#dr').innerHTML=r.map(w=>`<div class="c"><b>${esc(w[0])}</b> ${w[2]?'('+esc(w[2])+')':''} — ${esc(w[1])}</div>`).join('')||(s?'<p>শব্দটি পাওয়া যায়নি।</p>':'')};
+const CH=c=>{const o={};Object.entries(DATA.sci[c]||{}).forEach(([k,v])=>o[k]=Object.entries(v).map(([q,a])=>[q,a[0]]));(S.sq||[]).filter(x=>x[0]===c).forEach(x=>(o[x[1]]||=[]).push([x[2],x[3]]));return o};
+let sc='';
+V.sci=()=>{const c=sc||S.cls,k=Object.keys(CH(c));setTimeout(showQ);return `<h2>বৈজ্ঞানিক প্রশ্ন</h2><label>শ্রেণি<select onchange="sc=this.value;go('sci')">${CL.map(x=>`<option ${x===c?'selected':''}>${x}</option>`).join('')}</select></label><label>অধ্যায়<select id="ch" onchange="showQ()">${k.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><div id="ql"></div>`};
+function showQ(){if(!$('#ql'))return;const l=CH(sc||S.cls)[$('#ch').value]||[];$('#ql').innerHTML=l.map(([q,a])=>`<div class="c"><b>${esc(q)}</b><br>${esc(a)}</div>`).join('')||'<p>এই শ্রেণির প্রশ্ন এখনও যোগ হয়নি।</p>'}
+const open0=open_;open_=r=>r==='sci'?(sc='',go('sci')):open0(r);
+const adm0=V.admin;V.admin=()=>adm0()+(admin?`<div class="c"><b>বৈজ্ঞানিক প্রশ্ন যোগ</b><select id="qc">${CL.map(x=>`<option>${x}</option>`).join('')}</select><input id="qh" placeholder="অধ্যায়"><input id="qq" placeholder="প্রশ্ন"><textarea id="qa" placeholder="উত্তর"></textarea>${btn('সংরক্ষণ','addS()','p')}${(S.sq||[]).map((x,i)=>`<p>${esc(x[0])}: ${esc(x[2])} ${btn('মুছুন',`del('sq',${i})`)}</p>`).join('')}</div><div class="c"><b>ডিকশনারির শব্দ যোগ</b><input id="we" placeholder="ইংরেজি শব্দ"><input id="wp" placeholder="উচ্চারণ"><input id="wb" placeholder="বাংলা অর্থ">${btn('সংরক্ষণ','addW()','p')}${(S.words||[]).map((w,i)=>`<p>${esc(w[0])} ${btn('মুছুন',`delW(${i})`)}</p>`).join('')}</div>`:'');
+function addS(){const x=['#qc','#qh','#qq','#qa'].map(i=>$(i).value.trim());if(x.some(v=>!v))return alertBox('সব ঘর পূরণ করুন।');(S.sq||=[]).push(x);save();go('admin')}
+function addW(){const w=['#we','#wb','#wp'].map(i=>$(i).value.trim());if(!w[0]||!w[1])return alertBox('শব্দ ও অর্থ দিন।');(S.words||=[]).push(w);WD.unshift(w);save();go('admin')}
+function delW(i){const w=S.words.splice(i,1)[0];WD.splice(WD.indexOf(w),1);save();go('admin')}
+const DV={'ঢাকা':'ঢাকা গাজীপুর নারায়ণগঞ্জ নরসিংদী মুন্সিগঞ্জ মানিকগঞ্জ টাঙ্গাইল কিশোরগঞ্জ ফরিদপুর গোপালগঞ্জ মাদারীপুর রাজবাড়ী শরীয়তপুর','চট্টগ্রাম':'চট্টগ্রাম কক্সবাজার কুমিল্লা ব্রাহ্মণবাড়িয়া চাঁদপুর ফেনী নোয়াখালী লক্ষ্মীপুর রাঙামাটি খাগড়াছড়ি বান্দরবান','রাজশাহী':'রাজশাহী নাটোর নওগাঁ চাঁপাইনবাবগঞ্জ পাবনা সিরাজগঞ্জ বগুড়া জয়পুরহাট','খুলনা':'খুলনা বাগেরহাট সাতক্ষীরা যশোর ঝিনাইদহ মাগুরা নড়াইল কুষ্টিয়া চুয়াডাঙ্গা মেহেরপুর','বরিশাল':'বরিশাল ভোলা পটুয়াখালী পিরোজপুর ঝালকাঠি বরগুনা','সিলেট':'সিলেট মৌলভীবাজার হবিগঞ্জ সুনামগঞ্জ','রংপুর':'রংপুর দিনাজপুর ঠাকুরগাঁও পঞ্চগড় নীলফামারী লালমনিরহাট কুড়িগ্রাম গাইবান্ধা','ময়মনসিংহ':'ময়মনসিংহ জামালপুর নেত্রকোনা শেরপুর'};
+{const n=Object.keys(DV),o=DATA.gk['জেলা ও বিভাগ']={},g=SUB.indexOf('সাধারণ জ্ঞান (বাংলাদেশ)');n.forEach((d,i)=>DV[d].split(' ').forEach((z,j)=>{const q=z+' জেলা কোন বিভাগে?';o[q]=[d+' বিভাগে।'];const op=[d,n[(i+1+j%3)%8],n[(i+4+j%2)%8],n[(i+7)%8]].sort();BASE.push([g,q,op,op.indexOf(d),z+' জেলা '+d+' বিভাগে।'])}))}
+{const o=DATA.riddle['আরও ধাঁধা']={};`দাঁত দিয়ে ধরে, পিঠ দিয়ে ছাড়ে না|জিপার
+মাথায় মুকুট, গায়ে চোখ অনেক|আনারস
+যার পেটে আগুন, মুখে ধোঁয়া|চুলা
+রাতে আসে, দিনে পালায়|অন্ধকার
+ডানা নেই তবু ওড়ে, সুতোয় বাঁধা থাকে|ঘুড়ি
+গায়ে কাঁটা, ভেতরে মিষ্টি কোয়া|কাঁঠাল
+বাইরে সবুজ, ভেতরে সাদা, পানি ভরা|ডাব
+নিজে পুড়ে অন্যকে আলো দেয়|প্রদীপ
+কথা বলে না তবু অনেক কিছু শেখায়|বই
+সব দেখায়, নিজে কিছু বলে না|আয়না
+যত টানো তত ঘোরে, ছেড়ে দিলে থামে|লাটিম
+মাটির নিচে থাকে, কাটলে চোখে পানি আনে|পেঁয়াজ
+লাল টুকটুকে, খেলে ঝাল লাগে|মরিচ
+পিঠে ঘর নিয়ে ধীরে চলে|শামুক
+আট পায়ে জাল বোনে|মাকড়সা`.split('\n').forEach(l=>{const[q,a]=l.split('|');o[q+'।']=[a,1]})}
+let kind='';
+V.qa=()=>{const l=Object.values(DATA[kind]).flatMap(c=>Object.entries(c));return `<h2>${TITLE[kind]} (${bn(l.length)}টি)</h2>${l.map(([q,a],i)=>`<details class="c"><summary>${bn(i+1)}. ${esc(q)}</summary><b>${esc(a[0])}</b></details>`).join('')}`};
+const open1=open_;open_=r=>r==='riddle'||r==='gk'?(kind=r,go('qa')):open1(r);
+V.quiz=()=>`<h2>এমসিকিউ পরীক্ষা</h2><label>শ্রেণি<select onchange="S.cls=this.value;save();go('quiz')">${CL.map(x=>`<option ${x===S.cls?'selected':''}>${x}</option>`).join('')}</select></label><label>বিষয়<select id="su">${mine().map(i=>`<option value="${i}">${SUB[i]}</option>`).join('')}</select></label><label>প্রশ্নসংখ্যা<select id="ct">${[10,20,30,50,100].map(n=>`<option value="${n}">${bn(n)}</option>`).join('')}</select></label><label>সময়<select id="tm"><option value="0">সময়সীমা ছাড়া</option><option value="30">প্রতি প্রশ্নে ৩০ সেকেন্ড</option><option value="60">প্রতি প্রশ্নে ৬০ সেকেন্ড</option></select></label>${btn('পরীক্ষা শুরু','start()','p')}<p>গণিতের প্রশ্ন শ্রেণি অনুযায়ী তৈরি হয়; অন্য বিষয়ের প্রশ্ন সাধারণ অনুশীলনের।</p><h2>ফলাফল</h2>${S.hist.slice().reverse().map(x=>`<div class="c">${esc(x.s)}: ${bn(x.p)}% <small>${esc(x.d)}</small></div>`).join('')||'<p>এখনও কোনো ফলাফল নেই।</p>'}`;
+function math(n){const c=CL.indexOf(S.cls)+1,r=m=>Math.floor(Math.random()*m)+1;return[...Array(n)].map(()=>{let a=r(c*10+5),b=r(c<3?10:c*5),q,v;const t=r(c<3?2:c<6?4:6);
+if(t===1){q=`${a} + ${b}`;v=a+b}else if(t===2){if(a<b)[a,b]=[b,a];q=`${a} − ${b}`;v=a-b}else if(t===3){q=`${a} × ${b}`;v=a*b}else if(t===4){q=`${a*b} ÷ ${b}`;v=a}else if(t===5){q=`${a*20} এর ${b*5}%`;v=a*b}else{const x=r(20),m=r(9)+1;q=`${m}x + ${b} = ${m*x+b} হলে x`;v=x}
+const op=[v,v+1,v+2,v+10];const k=r(4)-1;[op[0],op[k]]=[op[k],op[0]];return[2,bn(q)+' = কত?',op.map(bn),k,'সঠিক উত্তর: '+bn(v)]})}
+{const s0=start;start=()=>{if(+$('#su').value!==2)return s0();Q={q:math(+$('#ct').value),a:[],i:0,s:S.cls+' শ্রেণি, গণিত'};Q.left=Q.q.length*$('#tm').value;const t=Q.left;show();if(t)timer=setInterval(()=>{if(--Q.left<=0)finish();else if($('#t'))$('#t').textContent=bn(Q.left)+' সেকেন্ড বাকি'},1000)}}
+const adm1=V.admin;V.admin=()=>adm1()+(admin?`<div class="c"><b>একসাথে অনেক শব্দ যোগ</b><textarea id="bw" rows="4" placeholder="প্রতি লাইনে: word,অর্থ,উচ্চারণ"></textarea>${btn('সব যোগ করুন','bulk()','p')}</div>`:'');
+function bulk(){const l=$('#bw').value.split('\n').map(x=>x.split(',').map(y=>y.trim())).filter(w=>w[0]&&w[1]);if(!l.length)return alertBox('word,অর্থ আকারে লিখুন।');(S.words||=[]).push(...l);WD.unshift(...l);save();go('admin')}
+const AS={riddle:'ধাঁধা',gk:'সাধারণ জ্ঞান',kstory:'ছোটদের গল্প',kpoem:'ছোটদের কবিতা',lit:'বাংলা সাহিত্য (গল্প)',poem:'বাংলা সাহিত্য (কবিতা)'};
+const put=([s,c,t,b])=>{(DATA[s][c]||={})[t]=s==='riddle'?[b,1]:[b]};
+(S.items||[]).forEach(put);
+const adm2=V.admin;V.admin=()=>adm2()+(admin?`<div class="c"><b>লেখা যোগ করুন</b><select id="is">${Object.entries(AS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input id="ic" placeholder="বিভাগ বা কবি/লেখকের নাম"><input id="it" placeholder="শিরোনাম বা প্রশ্ন"><textarea id="ib" rows="6" placeholder="লেখা বা উত্তর"></textarea>${btn('সংরক্ষণ','addI()','p')}${(S.items||[]).map((x,i)=>`<p>${AS[x[0]]}: ${esc(x[2])} ${btn('মুছুন',`delI(${i})`)}</p>`).join('')}</div><div class="c"><b>ডেইলি রুটিন</b><textarea id="dt" rows="8">${esc(S.tmpl||plan())}</textarea>${btn('রুটিন সংরক্ষণ','setR()','p')} ${btn('স্বয়ংক্রিয় রুটিনে ফিরুন',"delete S.tmpl;delete S.daily;save();go('admin')")}</div>`:'');
+function addI(){const x=['#is','#ic','#it','#ib'].map(i=>$(i).value.trim());if(x.some(v=>!v))return alertBox('সব ঘর পূরণ করুন।');(S.items||=[]).push(x);put(x);save();go('admin');alertBox('যোগ হয়েছে।')}
+function delI(i){const[s,c,t]=S.items.splice(i,1)[0];delete DATA[s][c]?.[t];if(!Object.keys(DATA[s][c]||{}).length)delete DATA[s][c];save();go('admin')}
+{const p0=plan;plan=()=>S.tmpl||p0()}
+function setR(){S.tmpl=$('#dt').value.trim();delete S.daily;save();go('admin');alertBox('রুটিন সংরক্ষণ হয়েছে।')}
+const BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+const SURA=[
+['১০০. আল-আদিয়াত','وَالْعَادِيَاتِ ضَبْحًا ۝ فَالْمُورِيَاتِ قَدْحًا ۝ فَالْمُغِيرَاتِ صُبْحًا ۝ فَأَثَرْنَ بِهِ نَقْعًا ۝ فَوَسَطْنَ بِهِ جَمْعًا ۝ إِنَّ الْإِنسَانَ لِرَبِّهِ لَكَنُودٌ ۝ وَإِنَّهُ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ ۝ وَإِنَّهُ لِحُبِّ الْخَيْرِ لَشَدِيدٌ ۝ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِي الْقُبُورِ ۝ وَحُصِّلَ مَا فِي الصُّدُورِ ۝ إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌ','ওয়াল আদিয়া-তি দাবহা। ফাল মূরিয়া-তি কাদহা। ফাল মুগীরা-তি সুবহা। ফাআসারনা বিহী নাক‘আ। ফাওয়াসাতনা বিহী জাম‘আ। ইন্নাল ইনসা-না লিরাব্বিহী লাকানূদ। ওয়া ইন্নাহূ ‘আলা যা-লিকা লাশাহীদ। ওয়া ইন্নাহূ লিহুব্বিল খাইরি লাশাদীদ। আফালা ইয়া‘লামু ইযা বু‘সিরা মা ফিল কুবূর। ওয়া হুসসিলা মা ফিস সুদূর। ইন্না রাব্বাহুম বিহিম ইয়াওমাইযিল লাখাবীর।','শপথ হাঁপাতে হাঁপাতে ছুটে চলা ঘোড়ার, যারা খুরের আঘাতে আগুনের ফুলকি ছড়ায়, ভোরে আক্রমণ করে, ধুলা ওড়ায় এবং শত্রুদলের মাঝে ঢুকে পড়ে। নিশ্চয়ই মানুষ তার রবের প্রতি বড় অকৃতজ্ঞ, আর সে নিজেই এর সাক্ষী। সে ধন-সম্পদকে খুব বেশি ভালোবাসে। সে কি জানে না, যখন কবরের সবকিছু উঠানো হবে এবং অন্তরের কথা প্রকাশ করা হবে, সেদিন তাদের রব তাদের বিষয়ে সব জানেন?'],
+['১০১. আল-কারিআহ','الْقَارِعَةُ ۝ مَا الْقَارِعَةُ ۝ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ ۝ يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ ۝ وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنفُوشِ ۝ فَأَمَّا مَن ثَقُلَتْ مَوَازِينُهُ ۝ فَهُوَ فِي عِيشَةٍ رَّاضِيَةٍ ۝ وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ ۝ فَأُمُّهُ هَاوِيَةٌ ۝ وَمَا أَدْرَاكَ مَا هِيَهْ ۝ نَارٌ حَامِيَةٌ','আল কা-রি‘আহ। মাল কা-রি‘আহ। ওয়া মা আদরা-কা মাল কা-রি‘আহ। ইয়াওমা ইয়াকূনুন না-সু কাল ফারা-শিল মাবসূস। ওয়া তাকূনুল জিবা-লু কাল ‘ইহনিল মানফূশ। ফাআম্মা মান সাকুলাত মাওয়া-যীনুহ। ফাহুওয়া ফী ‘ঈশাতির রা-দিয়াহ। ওয়া আম্মা মান খাফফাত মাওয়া-যীনুহ। ফাউম্মুহূ হা-উইয়াহ। ওয়া মা আদরা-কা মা হিয়াহ। না-রুন হা-মিয়াহ।','মহা আঘাতকারী ঘটনা। কী সেই মহা আঘাত? তুমি কি জানো তা কী? সেদিন মানুষ হবে ছড়ানো পতঙ্গের মতো, আর পাহাড় হবে ধোনা রঙিন পশমের মতো। তখন যার নেকির পাল্লা ভারী হবে, সে সুখের জীবন পাবে। আর যার পাল্লা হালকা হবে, তার ঠিকানা হাবিয়া। তুমি কি জানো তা কী? তা জ্বলন্ত আগুন।'],
+['১০২. আত-তাকাসুর','أَلْهَاكُمُ التَّكَاثُرُ ۝ حَتَّىٰ زُرْتُمُ الْمَقَابِرَ ۝ كَلَّا سَوْفَ تَعْلَمُونَ ۝ ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ ۝ كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ ۝ لَتَرَوُنَّ الْجَحِيمَ ۝ ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ ۝ ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ','আলহা-কুমুত তাকা-সুর। হাত্তা যুরতুমুল মাকা-বির। কাল্লা সাওফা তা‘লামূন। সুম্মা কাল্লা সাওফা তা‘লামূন। কাল্লা লাও তা‘লামূনা ‘ইলমাল ইয়াকীন। লাতারাউন্নাল জাহীম। সুম্মা লাতারাউন্নাহা ‘আইনাল ইয়াকীন। সুম্মা লাতুসআলুন্না ইয়াওমাইযিন ‘আনিন না‘ঈম।','বেশি পাওয়ার প্রতিযোগিতা তোমাদের ভুলিয়ে রাখে, যতক্ষণ না তোমরা কবরে পৌঁছাও। কখনো না, শিগগিরই জানবে। আবার বলছি, শিগগিরই জানবে। যদি তোমরা নিশ্চিতভাবে জানতে! তোমরা অবশ্যই জাহান্নাম দেখবে, নিজ চোখে দেখবে। তারপর সেদিন নিয়ামত সম্পর্কে তোমাদের জিজ্ঞাসা করা হবে।'],
+['১০৩. আল-আসর','وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ','ওয়াল ‘আসর। ইন্নাল ইনসা-না লাফী খুসর। ইল্লাল্লাযীনা আ-মানূ ওয়া ‘আমিলুস সা-লিহা-তি ওয়া তাওয়া-সাও বিল হাক্কি ওয়া তাওয়া-সাও বিস সাবর।','সময়ের শপথ। মানুষ অবশ্যই ক্ষতির মধ্যে আছে। তবে তারা নয়, যারা ঈমান আনে, সৎ কাজ করে, একে অন্যকে সত্যের ও ধৈর্যের উপদেশ দেয়।'],
+['১০৪. আল-হুমাযাহ','وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ ۝ الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ ۝ يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ ۝ كَلَّا ۖ لَيُنبَذَنَّ فِي الْحُطَمَةِ ۝ وَمَا أَدْرَاكَ مَا الْحُطَمَةُ ۝ نَارُ اللَّهِ الْمُوقَدَةُ ۝ الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ ۝ إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ ۝ فِي عَمَدٍ مُّمَدَّدَةٍ','ওয়াইলুল লিকুল্লি হুমাযাতিল লুমাযাহ। আল্লাযী জামা‘আ মা-লাওঁ ওয়া ‘আদ্দাদাহ। ইয়াহসাবু আন্না মা-লাহূ আখলাদাহ। কাল্লা লাইউমবাযান্না ফিল হুতামাহ। ওয়া মা আদরা-কা মাল হুতামাহ। না-রুল্লা-হিল মূকাদাহ। আল্লাতী তাত্তালি‘উ ‘আলাল আফইদাহ। ইন্নাহা ‘আলাইহিম মু’সাদাহ। ফী ‘আমাদিম মুমাদ্দাদাহ।','দুর্ভোগ প্রত্যেক পরনিন্দাকারী ও উপহাসকারীর, যে ধন জমায় ও বারবার গোনে। সে ভাবে তার ধন তাকে চিরকাল বাঁচাবে। কখনো না, তাকে হুতামায় ফেলা হবে। তুমি কি জানো হুতামা কী? আল্লাহর জ্বালানো আগুন, যা হৃদয় পর্যন্ত পৌঁছায়। লম্বা খুঁটির মধ্যে তা তাদের ঘিরে বন্ধ থাকবে।'],
+['১০৫. আল-ফীল','أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ','আলাম তারা কাইফা ফা‘আলা রাব্বুকা বিআসহা-বিল ফীল। আলাম ইয়াজ‘আল কাইদাহুম ফী তাদলীল। ওয়া আরসালা ‘আলাইহিম তাইরান আবা-বীল। তারমীহিম বিহিজা-রাতিম মিন সিজ্জীল। ফাজা‘আলাহুম কা‘আসফিম মা’কূল।','তুমি কি দেখোনি তোমার রব হাতিওয়ালাদের সাথে কী করেছিলেন? তিনি কি তাদের চক্রান্ত ব্যর্থ করেননি? তাদের ওপর ঝাঁকে ঝাঁকে পাখি পাঠালেন, যারা পোড়ামাটির পাথর ছুড়ল। ফলে তারা হলো চিবানো খড়ের মতো।'],
+['১০৬. কুরাইশ','لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ','লিঈলা-ফি কুরাইশ। ঈলা-ফিহিম রিহলাতাশ শিতা-ই ওয়াস সাইফ। ফালইয়া‘বুদূ রাব্বা হা-যাল বাইত। আল্লাযী আত‘আমাহুম মিন জূ‘ইওঁ ওয়া আ-মানাহুম মিন খাওফ।','কুরাইশদের অভ্যাস হওয়ার কারণে, শীত ও গ্রীষ্মে তাদের সফরের অভ্যাস। তাই তারা যেন এই ঘরের রবের ইবাদত করে, যিনি ক্ষুধায় খাবার দিয়েছেন এবং ভয় থেকে নিরাপদ রেখেছেন।'],
+['১০৭. আল-মাউন','أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ۝ فَوَيْلٌ لِّلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ۝ الَّذِينَ هُمْ يُرَاءُونَ ۝ وَيَمْنَعُونَ الْمَاعُونَ','আরাআইতাল্লাযী ইউকাযযিবু বিদ্দীন। ফাযা-লিকাল্লাযী ইয়াদু‘‘উল ইয়াতীম। ওয়া লা ইয়াহুদ্দু ‘আলা তা‘আ-মিল মিসকীন। ফাওয়াইলুল লিলমুসাল্লীন। আল্লাযীনা হুম ‘আন সালা-তিহিম সা-হূন। আল্লাযীনা হুম ইউরা-ঊন। ওয়া ইয়ামনা‘ঊনাল মা‘ঊন।','তুমি কি তাকে দেখেছ, যে বিচার দিবস অস্বীকার করে? সে-ই এতিমকে তাড়িয়ে দেয় এবং মিসকিনকে খাওয়াতে উৎসাহ দেয় না। দুর্ভোগ সেই নামাজিদের, যারা নামাজে উদাসীন, লোক দেখানোর জন্য কাজ করে এবং সামান্য জিনিস দিতেও অস্বীকার করে।'],
+['১০৮. আল-কাওসার','إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ','ইন্না আ‘তাইনা-কাল কাওসার। ফাসাল্লি লিরাব্বিকা ওয়ানহার। ইন্না শা-নিআকা হুওয়াল আবতার।','নিশ্চয়ই আমি আপনাকে কাওসার (অফুরন্ত কল্যাণ) দান করেছি। তাই আপনার রবের জন্য নামাজ পড়ুন ও কুরবানি করুন। নিশ্চয়ই আপনার শত্রুই শিকড়হীন।'],
+['১০৯. আল-কাফিরূন','قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ','কুল ইয়া আইয়ুহাল কা-ফিরূন। লা আ‘বুদু মা তা‘বুদূন। ওয়া লা আনতুম ‘আ-বিদূনা মা আ‘বুদ। ওয়া লা আনা ‘আ-বিদুম মা ‘আবাত্তুম। ওয়া লা আনতুম ‘আ-বিদূনা মা আ‘বুদ। লাকুম দীনুকুম ওয়া লিয়া দীন।','বলুন, হে কাফিররা! তোমরা যার ইবাদত করো আমি তার ইবাদত করি না। আমি যাঁর ইবাদত করি তোমরাও তাঁর ইবাদতকারী নও। তোমরা যার ইবাদত করেছ আমি তার ইবাদতকারী নই, তোমরাও নও আমার মাবুদের। তোমাদের দ্বীন তোমাদের, আমার দ্বীন আমার।'],
+['১১০. আন-নাসর','إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۝ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا','ইযা জা-আ নাসরুল্লা-হি ওয়াল ফাতহ। ওয়া রাআইতান না-সা ইয়াদখুলূনা ফী দীনিল্লা-হি আফওয়া-জা। ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহ, ইন্নাহূ কা-না তাওয়া-বা।','যখন আল্লাহর সাহায্য ও বিজয় আসবে, আর আপনি মানুষকে দলে দলে আল্লাহর দ্বীনে প্রবেশ করতে দেখবেন, তখন আপনার রবের প্রশংসাসহ পবিত্রতা ঘোষণা করুন এবং ক্ষমা চান। তিনি তওবা কবুলকারী।'],
+['১১১. আল-লাহাব','تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ ۝ مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ ۝ سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ ۝ وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ ۝ فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ','তাব্বাত ইয়াদা আবী লাহাবিওঁ ওয়া তাব্ব। মা আগনা ‘আনহু মা-লুহূ ওয়া মা কাসাব। সাইয়াসলা না-রান যা-তা লাহাব। ওয়ামরাআতুহ, হাম্মা-লাতাল হাতাব। ফী জীদিহা হাবলুম মিম মাসাদ।','ধ্বংস হোক আবু লাহাবের দুই হাত, সে ধ্বংস হয়েছে। তার ধন ও উপার্জন কোনো কাজে আসেনি। সে জ্বলন্ত আগুনে প্রবেশ করবে, তার স্ত্রীও, যে কাঠ বহনকারিণী; তার গলায় পাকানো রশি।'],
+['১১২. আল-ইখলাস','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ','কুল হুওয়াল্লা-হু আহাদ। আল্লা-হুস সামাদ। লাম ইয়ালিদ ওয়া লাম ইউলাদ। ওয়া লাম ইয়াকুল লাহূ কুফুওয়ান আহাদ।','বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ কারও মুখাপেক্ষী নন। তিনি কাউকে জন্ম দেননি, তাঁকেও জন্ম দেওয়া হয়নি। তাঁর সমকক্ষ কেউ নেই।'],
+['১১৩. আল-ফালাক','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ','কুল আ‘ঊযু বিরাব্বিল ফালাক। মিন শাররি মা খালাক। ওয়া মিন শাররি গা-সিকিন ইযা ওয়াকাব। ওয়া মিন শাররিন নাফফা-সা-তি ফিল ‘উকাদ। ওয়া মিন শাররি হা-সিদিন ইযা হাসাদ।','বলুন, আমি আশ্রয় চাই ভোরের রবের কাছে, তাঁর সৃষ্টির অনিষ্ট থেকে, ঘনিয়ে আসা অন্ধকার রাতের অনিষ্ট থেকে, গিরায় ফুঁ দেওয়া জাদুকারিণীদের অনিষ্ট থেকে এবং হিংসুকের হিংসার অনিষ্ট থেকে।'],
+['১১৪. আন-নাস','قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ','কুল আ‘ঊযু বিরাব্বিন না-স। মালিকিন না-স। ইলা-হিন না-স। মিন শাররিল ওয়াসওয়া-সিল খান্না-স। আল্লাযী ইউওয়াসউইসু ফী সুদূরিন না-স। মিনাল জিন্নাতি ওয়ান না-স।','বলুন, আমি আশ্রয় চাই মানুষের রব, মানুষের অধিপতি, মানুষের ইলাহের কাছে, আড়ালে থাকা কুমন্ত্রণাদাতার অনিষ্ট থেকে, যে মানুষের অন্তরে কুমন্ত্রণা দেয়, সে জিন হোক বা মানুষ।']];
+V.sura=()=>`<h2>ছোট সূরা</h2>${SURA.map(([n,a,p,m])=>`<details class="c"><summary>${n}</summary><p dir="rtl" lang="ar" style="font-size:24px;line-height:2.3;text-align:center">${BSM}</p><p dir="rtl" lang="ar" style="font-size:24px;line-height:2.3">${a}</p><p><b>উচ্চারণ:</b> বিসমিল্লা-হির রাহমা-নির রাহীম। ${p}</p><p><b>অর্থ:</b> পরম করুণাময়, অতি দয়ালু আল্লাহর নামে। ${m}</p></details>`).join('')}<p><small>অর্থ সহজ ভাষায় লেখা। বাংলা অক্ষরে উচ্চারণ পুরোপুরি শুদ্ধ হয় না, তাই আরবি দেখে শিক্ষকের কাছে শিখুন।</small></p><a href="https://quranenc.com/en/browse/bengali_zakaria" target="_blank" rel="noopener">পূর্ণ কোরআনের বাংলা অনুবাদ</a>`;
+{const h0=V.home;V.home=()=>h0().replace(`<button onclick="go('quiz')">`,`<button onclick="go('sura')"><i>🕌</i>ছোট সূরা</button><button onclick="go('quiz')">`)}
+{const R=`^দাঁত আছে, কিন্তু কামড় দিতে পারে না?=চিরুনি
+~চোখ আছে, কিন্তু দেখতে পায় না?=সুই
+^যত শুকায়, তত ভিজে?=তোয়ালে
+~হাত আছে, কিন্তু তালি দিতে পারে না?=ঘড়ি
+~মাথা আছে, লেজ আছে, কিন্তু শরীর নেই?=কয়েন
+^কাটলে সবাই কাঁদে?=পেঁয়াজ
+~পা আছে, কিন্তু হাঁটতে পারে না?=টেবিল
+^পানি খেলে মারা যায়?=আগুন
+^আকাশে উড়ে, কিন্তু পাখি নয়?=ঘুড়ি
+~গলা আছে, কিন্তু মাথা নেই?=বোতল
+^কথা বলে না, কিন্তু অনেক কথা শেখায়?=বই
+~পাতা আছে, কিন্তু গাছ নয়?=বই
+^যত নেবে, তত বড় হবে?=গর্ত
+^সব সময় সামনে যায়, কিন্তু ফিরে আসে না?=সময়
+^ভাঙলে কোনো শব্দ হয় না?=প্রতিশ্রুতি
+~চাবি আছে, কিন্তু তালা খোলে না?=কীবোর্ড
+~মুখ আছে, কিন্তু কথা বলে না?=নদী
+~কান আছে, কিন্তু শুনতে পায় না?=কাপ
+^পানিতে জন্মায়?=মাছ
+কোন ঘরে দরজা-জানালা নেই?=মাশরুম
+~পিঠ আছে, কিন্তু পেট নেই?=চেয়ার
+^দৌড়ায়, কিন্তু পা নেই?=নদী
+~ডানা আছে, কিন্তু উড়তে পারে না?=পাখা
+^আলো দেয়?=মোমবাতি
+~শরীর আছে, কিন্তু প্রাণ নেই?=পুতুল
+^সব সময় চলে, কিন্তু কোথাও যায় না?=ঘড়ি
+~চার পা আছে, কিন্তু দাঁড়াতে পারে না?=খাট
+^রাতে দেখা যায়?=তারা
+~রং নেই, কিন্তু সব রং দেখায়?=আয়না
+কোন ফলের ভিতরে অনেক দানা থাকে?=ডালিম
+^মাথায় থাকে?=টুপি
+পানি দিলে কোন জিনিস নিভে যায়?=আগুন
+~পেট আছে, কিন্তু খাবার খায় না?=কলস
+^সবার কাছে যায়?=রাস্তা
+~মুখ বন্ধ করলেও শব্দ শোনা যায়?=রেডিও
+~পা নেই, তবু ঘরে ঘরে ঘোরে?=খবর
+~হাত নেই, তবু সময় দেখায়?=ডিজিটাল ঘড়ি
+~গায়ে অনেক দাগ থাকে?=খাতা
+^পুরোনো হলে দামি হতে পারে?=পুরোনো মুদ্রা
+~পেট ভরা থাকে, কিন্তু খেতে পারে না?=বালিশ
+~মাথা নিচে, পা উপরে?=গাছের শিকড়
+কোন জিনিসকে সবাই পোশাক পরায়?=পুতুল
+~পেছনে ছুটলে সামনে চলে যায়?=ছায়া
+ভোরে চার পায়ে, দুপুরে দুই পায়ে, সন্ধ্যায় তিন পায়ে চলে কে?=মানুষ
+~মাথা আছে, কিন্তু মগজ নেই?=পেরেক
+~চোখ আছে, কিন্তু ঘুমায় না?=আলু
+^ঘরে থাকে, কিন্তু ঘর নয়?=আসবাবপত্র
+~পাখা আছে, কিন্তু পাখি নয়?=বৈদ্যুতিক পাখা
+~দাঁত আছে, কিন্তু মুখ নেই?=করাত
+~পেট কেটে আলো বের হয়?=লণ্ঠন
+^নিজে হাঁটে না, কিন্তু সবাইকে হাঁটায়?=জুতা
+^যত জ্বলে, তত ছোট হয়?=মোমবাতি
+~মাথায় চুল নেই, তবু আঁচড়ানো হয়?=নারকেল
+^পাহাড় থেকে নেমে আসে, কিন্তু পা নেই?=ঝরনা
+^এক জায়গায় থাকে, কিন্তু পৃথিবী ঘোরায়?=মানচিত্র
+~পেটের মধ্যে পানি থাকে?=ডাব
+~ওজন নেই, কিন্তু বেশিক্ষণ ধরে রাখা যায় না?=শ্বাস
+~গায়ে লেখা থাকে, কিন্তু পড়তে পারে না?=দেয়াল
+^সবাই দেখে, কিন্তু ধরতে পারে না?=রংধনু
+~লেজ আছে, কিন্তু প্রাণী নয়?=ঘুড়ি
+~ঘর আছে, কিন্তু দরজা নেই?=ডিম
+^ভাঙলে কাজে লাগে?=ডিম
+~গায়ে পানি লাগে, কিন্তু সে ভিজে না?=পানির ছায়া
+^সব সময় নিচের দিকে যায়?=বৃষ্টি
+~মুখ বন্ধ রাখা যায়?=চোখ
+~ভেতরে শহর, নদী ও পাহাড় আছে, কিন্তু মানুষ নেই?=মানচিত্র
+~হাত নেই, তবু দরজা খোলে?=চাবি
+~পেট কেটে ভাত পাওয়া যায়?=ধানের শিষ
+~মাথা নেই, তবু টুপি পরে?=বোতল
+^বন্ধ করলে অন্ধকার হয়?=বাতি
+~গায়ে অনেক ছিদ্র, তবু পানি ধরে রাখে?=স্পঞ্জ
+^সব সময় বাড়ে?=বয়স
+~পা আছে, কিন্তু জুতা পরে না?=বিছানা
+~মুখ নেই, তবু খবর দেয়?=সংবাদপত্র
+~গায়ে আগুন থাকে?=সূর্য
+^যত ভাগ করবে, তত বাড়বে?=জ্ঞান
+~পা নেই, তবু সিঁড়ি বেয়ে ওঠে?=ধোঁয়া
+^কালো বোর্ডে সাদা হয়ে দেখা যায়?=চক দিয়ে লেখা
+~ডানা নেই, তবু আকাশে ভাসে?=মেঘ
+~পেট খালি থাকলে শব্দ করে?=ঢোল
+~মাথায় মুকুট আছে, কিন্তু রাজা নয়?=আনারস
+~শরীর সাদা, মাথা কালো?=পেন্সিল
+~মুখ আছে, কিন্তু খেতে পারে না?=নদীর মোহনা
+~গায়ে হাজারো চোখ, কিন্তু দেখতে পায় না?=চালুনি
+কোন প্রাণী নিজের ঘর নিজের পিঠে বহন করে?=কচ্ছপ
+^একবার হারালে ফিরে পাওয়া যায় না?=অতীত
+~পেট আছে, কিন্তু খাবার নেই?=কলসি
+~পাখি নেই, তবু উড়ে বেড়ায়?=কাগজের বিমান
+~গায়ে আঘাত করলে শব্দ করে?=ঢোল
+~মাথা আছে, কিন্তু চুল নেই?=পেরেক
+~দুই চোখ আছে, কিন্তু দেখতে পায় না?=কাঁচি
+~পেটের মধ্যে আগুন থাকে?=চুলা
+~শরীর নেই, কিন্তু অস্তিত্ব আছে?=বাতাস
+^সবার বাড়িতে থাকে, কিন্তু দেখা যায় না?=বাতাস
+~পা নেই, তবু দৌড় প্রতিযোগিতায় জেতে?=সময়
+~গায়ে অনেক বোতাম, কিন্তু জামা নয়?=রিমোট
+~মাথা আছে, পা আছে, কিন্তু হাঁটতে পারে না?=বিছানা
+~জন্ম নেই, মৃত্যু নেই?=সংখ্যা
+^সবাই চায়, কিন্তু কেউ কিনতে পারে না?=সুখ`.split('\n').map(l=>l.replace('~','কোন জিনিসের ').replace('^','কোন জিনিস ').split('='));
+const ans=new Set(R.map(x=>x[1]));['প্রকৃতি','জিনিস','মজার','আরও ধাঁধা'].forEach(c=>{const o=DATA.riddle[c]||{};Object.keys(o).forEach(q=>{if(ans.has(o[q][0]))delete o[q]})});
+const o={};R.forEach(([q,a])=>o[q]=[a,1]);DATA.riddle={'আমার ধাঁধা':o,...DATA.riddle}}
+const JK=`S পৃথিবী গোল কেন?/C যাতে কেউ কোণায় দাঁড়িয়ে থাকতে না পারে!
+B পরীক্ষায় কত পেয়েছিস?/K পাশের বাসার ছেলেটার চেয়ে বেশি!
+D আপনার কী সমস্যা?/R সব ভুলে যাই।/D কবে থেকে?/R কী কবে থেকে?
+S মাছ পানিতে থাকে কেন?/C ডাঙায় থাকলে হাঁটতে পারবে না!
+F তুই এত চুপচাপ কেন?/A কথা বলার চার্জ শেষ!
+M সারাদিন ফোন নিয়ে কী করিস?/K ফোনের খেয়াল রাখি!
+S অলসতার উদাহরণ কী?/C স্যার, পরে বলব!
+B বড় হয়ে কী হবি?/K ছোট থাকব!
+F তোর ঘড়ি বন্ধ কেন?/A সময়কে থামিয়ে রেখেছি!
+S বিদ্যুৎ কোথা থেকে আসে?/C বিলের কাগজ থেকে!
+M পড়তে বসেছিস?/K হ্যাঁ, বইকে বিশ্রাম দিচ্ছি!
+F তুই এত হাসিস কেন?/A কান্নার প্র্যাকটিস করছি না!
+S গরু আমাদের কী দেয়?/C গোবর!/S দুধ দেয় না?/C সেটা দুধওয়ালা দেয়!
+B মোবাইল রেখে পড়তে বস।/K মোবাইলটা রেখে দিলে পড়বে কে?
+F তোর স্বপ্ন কী?/A ঘুমিয়ে ঘুমিয়ে স্বপ্ন দেখা!
+S সূর্য পূর্ব দিকে ওঠে কেন?/C পশ্চিম দিকে উঠলে সবাই অবাক হতো!
+M এত দেরি হলো কেন?/K রাস্তা আমাকে যেতে দিচ্ছিল না!
+F তোর মাথায় কী চলছে?/A চুল!
+S পানি কেন ভেজা?/C শুকনা হলে পানি বলতাম না!
+B আজ স্কুলে কী শিখেছিস?/K কাল আবার যেতে হবে!
+D রাতে ঘুম হয়?/R হয়, কিন্তু সকালে ঘুম ভাঙে!
+F এত মোটা বই কেন কিনেছিস?/A পাতাগুলো যেন একা না লাগে!
+S মশা কী খায়?/C মানুষের শান্তি!
+M ঘর পরিষ্কার করেছিস?/K হ্যাঁ, চোখ বন্ধ করে দেখো!
+F তুই কি বুদ্ধিমান?/A অবশ্যই, মাঝে মাঝে বুদ্ধি ছুটি নেয়!
+S বাংলাদেশের রাজধানী কী?/C ঢাকা। স্যার, এটা গুগল থেকে শিখেছি!
+B সারাদিন কী করিস?/K সময় কাটাই!
+F ফোনের চার্জ কত?/A ১ শতাংশ।/F কথা বলছিস কেন?/A শেষ ইচ্ছা পূরণ করছি!
+S পাখি আকাশে ওড়ে কেন?/C মাটিতে ওড়ার জায়গা নেই!
+M এত হাসছিস কেন?/K নিজের ভবিষ্যৎ দেখে!
+F তুই কি সাঁতার জানিস?/A না।/F তাহলে নদীতে নামিস না।/A চিন্তা করিস না, নদীতেও নামব না!
+S এক হাতে পাঁচটি আঙুল কেন?/C সবগুলো এক হাতে না থাকলে গুনতে সমস্যা হতো!
+B পরীক্ষার প্রস্তুতি কেমন?/K প্রশ্নের জন্য অপেক্ষা করছি!
+F তোর এত ঘুম পায় কেন?/A ঘুম আমাকে ভালোবাসে!
+S সবচেয়ে দ্রুত কী চলে?/C পরীক্ষার সময়!
+M বাজার থেকে দুই কেজি আলু আনিস।/K আলু কি একা আসবে, নাকি সঙ্গে কাউকে আনব?
+F আমাকে বিশ্বাস করিস?/A হ্যাঁ।/F টাকা ধার দে।/A বিশ্বাস আর টাকা আলাদা বিষয়!
+S চাঁদ রাতে দেখা যায় কেন?/C দিনে সূর্যের সঙ্গে দেখা করতে লজ্জা পায়!
+B বই পড়ছিস না কেন?/K বইয়ের দিকে তাকিয়ে আছি, পড়া ওর ব্যাপার!
+F তোর জীবনের লক্ষ্য কী?/A কোনো লক্ষ্য ছাড়াই এগিয়ে যাওয়া!
+S কম্পিউটার কী?/C যে জিনিসে পড়াশোনার চেয়ে গেম বেশি চলে!
+M ভাত খেয়েছিস?/K না।/M প্লেট খালি কেন?/K প্লেটটা ডায়েট করছে!
+F এত দেরি করলি কেন?/A সময়মতো আসার জন্য সময় লাগল!
+S বাঘ জঙ্গলে থাকে কেন?/C শহরে বাড়ি ভাড়া বেশি!
+B মোবাইলে কী দেখিস?/K ভবিষ্যৎ!/B কীভাবে?/K ব্যাটারি কতক্ষণ থাকে দেখি!
+F গান গাইতে পারিস?/A পারি।/F গা।/A আজ গলা ছুটিতে আছে!
+S বরফ ঠান্ডা কেন?/C গরম থাকলে তো বরফ গলে যেত!
+M ঘুম থেকে উঠেছিস?/K হ্যাঁ।/M চোখ বন্ধ কেন?/K চোখকে উঠতে দিচ্ছি না!
+F তোর কাছে টাকা আছে?/A আছে।/F দে।/A কিন্তু সেটা আমার কাছে নেই!
+S বইয়ের পাতা সাদা কেন?/C যাতে কালো অক্ষরগুলো দেখা যায়!
+B এত কম নম্বর কেন?/K স্যার বেশি দিতে ভুলে গেছেন!
+F তুই কি ব্যায়াম করিস?/A হ্যাঁ, প্রতিদিন ফোনের স্ক্রিনে আঙুল চালাই!
+S মাছ কথা বলে না কেন?/C মুখ খুললেই পানি ঢুকে যায়!
+M ঘরটা এত অগোছালো কেন?/K জিনিসগুলো স্বাধীনভাবে থাকতে চায়!
+F তোর ফোন এত গরম কেন?/A সারাদিন কাজ করে, তাই ক্লান্ত!
+S গাছ আমাদের কী দেয়?/C ছায়া আর গাছে ওঠার সুযোগ!
+B পড়াশোনা কেমন চলছে?/K বইয়ের সঙ্গে সম্পর্ক ভালো যাচ্ছে না!
+F তুই এত চুপ কেন?/A আমার কথা বলার সফটওয়্যার আপডেট হচ্ছে!
+S হাতি বড় কেন?/C ছোট হলে হাতি বলা হতো না!
+M ঘুমাচ্ছিস কেন?/K স্বপ্নে পড়াশোনা করছি!
+F ধনী হতে চাস?/A হ্যাঁ।/F তাহলে কাজ কর।/A এত তাড়াহুড়ো কেন!
+S বৃষ্টি কোথা থেকে আসে?/C আকাশের পানির ট্যাংক থেকে!
+B স্কুলে দেরি হলো কেন?/K স্কুলটা একটু দূরে চলে গিয়েছিল!
+F তোর মাথায় বুদ্ধি আছে?/A আছে, কিন্তু পাসওয়ার্ড ভুলে গেছি!
+S মুরগি ডিম পাড়ে কেন?/C বাচ্চাকে কোলে নিয়ে ঘুরতে পারে না!
+M পড়ার টেবিলে বসেছিস?/K হ্যাঁ, টেবিলের সঙ্গে পরিচিত হচ্ছি!
+F তুই এত খুশি কেন?/A আজ কোনো হোমওয়ার্ক নেই!
+S আগুন গরম কেন?/C ঠান্ডা হলে তো বরফ হতো!
+B তোর রেজাল্ট কেমন?/K স্যারও অবাক, আমিও অবাক!
+F তুই কখনো মিথ্যা বলিস?/A না।/F সত্যি?/A এই তো বললাম!
+S পিঁপড়া এত ছোট কেন?/C বড় হলে হাতির সঙ্গে ঝগড়া লাগত!
+M সারাদিন হাসিস কেন?/K দুঃখকে ভয় দেখাই!
+F তোর ঘড়িতে সময় ভুল কেন?/A ওর নিজের স্বাধীনতা আছে!
+S কলম দিয়ে কী হয়?/C পরীক্ষায় ভুল উত্তর লেখা যায়!
+B তুই এত অলস কেন?/K অলস হতে অনেক পরিশ্রম লাগে!
+F তোর মোবাইলের নাম কী?/A মোবাইল।/F বাহ, কী সুন্দর নাম!
+S রাত কালো কেন?/C অন্ধকারের রং কালো!
+M এতক্ষণ বাথরুমে কী করিস?/K পানির সঙ্গে গল্প করি!
+F রান্না জানিস?/A হ্যাঁ।/F কী রান্না করিস?/A ডিমের দিকে তাকিয়ে থাকি!
+S মেঘ আকাশে থাকে কেন?/C নিচে নামলে মাথায় পড়বে!
+B তোর জুতা কোথায়?/K পায়ের নিচে!
+F তোর এত চিন্তা কীসের?/A চিন্তা না করলে চিন্তাগুলো একা হয়ে যাবে!
+S বইয়ের মলাট কেন থাকে?/C বইয়ের জামা দরকার!
+M বাজারে গিয়ে কী আনলি?/K বাজারের অভিজ্ঞতা!
+F তুই কি ভয় পাস?/A হ্যাঁ, পরীক্ষার প্রশ্ন দেখে!
+S ট্রেন লাইনের ওপর চলে কেন?/C রাস্তা হারিয়ে ফেলতে চায় না!
+B এতক্ষণ কোথায় ছিলি?/K নিজের সঙ্গে দেখা করতে গিয়েছিলাম!
+F সুন্দর কথা বলিস কীভাবে?/A আগে মনে মনে বলি, তারপর ভুলে যাই!
+S কলা বাঁকা কেন?/C সোজা হলে কলা দেখতে স্কেলের মতো লাগত!
+M ঘুম থেকে উঠতে এত কষ্ট কেন?/K বিছানা আমাকে যেতে দিতে চায় না!
+F ধাঁধা পারিস?/A পারি।/F আমার পকেটে কী আছে?/A তোমার হাত!
+S পেন্সিলের মাথা কেন?/C মাথা না থাকলে লিখবে কীভাবে?
+B তোর ভবিষ্যৎ কী?/K আগে বর্তমানটা খুঁজে পাই!
+F তুই খুব বুদ্ধিমান?/A অবশ্যই।/F প্রমাণ দে।/A প্রমাণ দেওয়ার বুদ্ধি এখনো আসেনি!
+S মশা এত শব্দ করে কেন?/C বিনা টিকিটে গান শোনায়!
+M আয়নার সামনে কী করিস?/K নিজের সঙ্গে মিটিং করছি!
+F জীবনে সমস্যা আছে?/A আছে।/F কী সমস্যা?/A সমস্যা খুঁজে পাওয়াই সমস্যা!
+S পাখির ডানা আছে কেন?/C সাইকেল চালাতে পারে না বলে!
+B আজ পড়েছিস?/K হ্যাঁ।/B কী পড়েছিস?/K বইয়ের নাম!
+F জীবনে সবচেয়ে বড় আনন্দ কী?/A পরীক্ষার হলে গিয়ে জানা, আজ পরীক্ষা নেই! 😂`.split('\n').map(l=>l.split('/').map(p=>({S:'শিক্ষক',C:'ছাত্র',B:'বাবা',K:'ছেলে',F:'বন্ধু',A:'আমি',M:'মা',D:'ডাক্তার',R:'রোগী'})[p[0]]+': '+p.slice(2)).join('\n'));
+V.jk=()=>`<h2>মজার জোকস (${bn(JK.length)}টি)</h2>${JK.map((t,i)=>`<div class="c" style="white-space:pre-wrap"><b>${bn(i+1)}.</b> ${esc(t)}</div>`).join('')}`;
+{const o2=open_;open_=r=>r==='jokes'?go('jk'):o2(r)}
+$('#n').innerHTML=[['home','Home'],['books','Books'],['quiz','Quiz'],['calc','Calculator']].map(x=>btn(x[1],`go('${x[0]}')`)).join('');
+go('home');if(!mem)alertBox('এই ব্রাউজারে তথ্য সংরক্ষণ হবে না।');
+window.claude?.use?.('sample').then(s=>ai=s);
+</script><script>navigator.serviceWorker?.register('sw.js')</script></body></html>
