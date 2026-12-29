@@ -84,8 +84,9 @@ const post=()=>{let v=atom();while(t[i]==='!'||t[i]==='%'){if(t[i++]==='%')v/=10
 const atom=()=>{const x=t[i++];if(x==='('){const v=add();if(t[i]===')')i++;return v}if(x==='π')return Math.PI;if(x==='e')return Math.E;if(F[x])return F[x](atom());return /^[\d.]/.test(x)?Number(x):NaN};
 const v=add();return i<t.length?NaN:v}
 function calc(){const v=evalx($('#ex').value);if(!isFinite(v))return $('#rs').textContent='Invalid expression';last=+v.toPrecision(12);$('#rs').textContent=last;H.unshift($('#ex').value+' = '+last);$('#hs').innerHTML=H.slice(0,8).map(x=>`<p>${esc(x)}</p>`).join('')}
-async function ask(){const q=$('#ak').value.trim(),o=$('#an');if(!q)return;if(!ai){o.textContent='এই মুহূর্তে এআই শিক্ষক পাওয়া যাচ্ছে না।';return}o.textContent='ভাবছি…';
-try{await ai('তুমি বাংলাদেশের '+S.cls+' শ্রেণির শিক্ষার্থীর শিক্ষক। সহজ বাংলায়, ধাপে ধাপে উত্তর দাও, মার্কডাউন ছাড়া। প্রশ্ন: '+q,{cache:false,onText:x=>o.textContent=x.text})}catch(e){o.textContent='উত্তর পাওয়া যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।'}}
+async function ask(){const q=$('#ak').value.trim(),o=$('#an');if(!q)return;o.textContent='ভাবছি…';
+try{const r=await fetch('https://study-ai.riyan-98766789.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'আমি বাংলাদেশের '+S.cls+' শ্রেণির শিক্ষার্থী। মার্কডাউন ছাড়া উত্তর দাও। প্রশ্ন: '+q})});
+const d=await r.json();if(!r.ok||!d.answer)throw 0;o.textContent=d.answer.replace(/\*\*|\$|^#+ */gm,'').replace(/_(\d)/g,'$1').replace(/^\s*\* +/gm,'• ')}catch(e){o.textContent='উত্তর পাওয়া যায়নি। ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করুন।'}}
 function login(){if($('#pw').value===S.pw){admin=true;go('admin')}else alertBox('ভুল পাসওয়ার্ড।')}
 let edit=-1;
 function addQ(){const o=[...document.querySelectorAll('.ao')].map(x=>x.value.trim()),f=o.filter(x=>x),c=f.indexOf(o[+$('#ac').value]),q=$('#aq').value.trim();if(!q||f.length<2||!o[+$('#ac').value])return alertBox('প্রশ্ন, অন্তত দুটি বিকল্প ও সঠিক উত্তর দিন।');const x=[+$('#as').value,q,f,c,$('#ae').value];edit<0?S.q.push(x):S.q[edit]=x;edit=-1;save();go('admin')}
@@ -163,7 +164,7 @@ const me2=V.me;V.me=()=>me2()+`<label>স্কুল শুরু<input type="t
 Object.defineProperty(LINK,'books',{get:()=>({'১':'https://nctb.gov.bd/pages/static-pages/695b9adec4774958d7b708cd','৮':'https://nctb.gov.bd/pages/static-pages/695b9858c4774958d7b703d8'})[S.cls]||'https://nctb.gov.bd'});
 V.home=()=>{const h=S.hist,g=(t,a)=>`<h2>${t}</h2><div class="o">${a.map(([e,n,f])=>`<button onclick="${f}"><i>${e}</i>${n}</button>`).join('')}</div>`,p=x=>`go('${x}')`,t=x=>`open_('${x}')`;
 return `<h1>${S.photo?`<img class="a" src="${esc(S.photo)}" alt="">`:''}স্বাগতম, ${esc(S.name||'শিক্ষার্থী')}</h1>`+
-g('পড়াশোনা',[['👤','পরিচয়',p('me')],['📚','পাঠ্যপুস্তক',p('books')],['🧮','Calculator',p('basic')],['🔬','Scientific Calculator',p('calc')],['🌏','সাধারণ জ্ঞান',t('gk')],['🧪','বৈজ্ঞানিক প্রশ্ন',t('sci')],['📝','Quiz',p('quiz')],['📖','গাইড',p('guide')]])+
+g('পড়াশোনা',[['🤖','AI শিক্ষক',p('ai')],['👤','পরিচয়',p('me')],['📚','পাঠ্যপুস্তক',p('books')],['🧮','Calculator',p('basic')],['🔬','Scientific Calculator',p('calc')],['🌏','সাধারণ জ্ঞান',t('gk')],['🧪','বৈজ্ঞানিক প্রশ্ন',t('sci')],['📝','Quiz',p('quiz')],['📖','গাইড',p('guide')]])+
 g('টুলস',[['⏱️','পড়ার Timer',p('pomo')],['⌚','Stopwatch',p('watch')],['📅','Class Routine',p('grid')],['🕒','Daily Routine',p('daily')],['🔎','Dictionary',p('dict')],['🗒️','Note',p('notes')]])+
 g('বিনোদন ও সাহিত্য',[['😄','জোকস',t('jokes')],['❓','ধাঁধা',t('riddle')],['🧒','ছোটদের গল্প',t('kstory')],['📜','সাহিত্যিক গল্প',t('lit')],['🎈','ছোটদের কবিতা',t('kpoem')],['✒️','বাংলা কবিতা',t('poem')]])+`<div class="c">মোট পরীক্ষা: ${bn(h.length)}, গড় নম্বর: ${bn(h.length?Math.round(h.reduce((a,x)=>a+x.p,0)/h.length):0)}%</div>`};
 const kv=s=>s.trim().split('\n').map(l=>l.split('='));
