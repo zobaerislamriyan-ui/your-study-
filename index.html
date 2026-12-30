@@ -84,9 +84,6 @@ const post=()=>{let v=atom();while(t[i]==='!'||t[i]==='%'){if(t[i++]==='%')v/=10
 const atom=()=>{const x=t[i++];if(x==='('){const v=add();if(t[i]===')')i++;return v}if(x==='π')return Math.PI;if(x==='e')return Math.E;if(F[x])return F[x](atom());return /^[\d.]/.test(x)?Number(x):NaN};
 const v=add();return i<t.length?NaN:v}
 function calc(){const v=evalx($('#ex').value);if(!isFinite(v))return $('#rs').textContent='Invalid expression';last=+v.toPrecision(12);$('#rs').textContent=last;H.unshift($('#ex').value+' = '+last);$('#hs').innerHTML=H.slice(0,8).map(x=>`<p>${esc(x)}</p>`).join('')}
-async function ask(){const q=$('#ak').value.trim(),o=$('#an');if(!q)return;o.textContent='ভাবছি…';
-try{const r=await fetch('https://study-ai.riyan-98766789.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'আমি বাংলাদেশের '+S.cls+' শ্রেণির শিক্ষার্থী। মার্কডাউন ছাড়া উত্তর দাও। প্রশ্ন: '+q})});
-const d=await r.json();if(!r.ok||!d.answer)throw 0;o.textContent=d.answer.replace(/\*\*|\$|^#+ */gm,'').replace(/_(\d)/g,'$1').replace(/^\s*\* +/gm,'• ')}catch(e){o.textContent='উত্তর পাওয়া যায়নি। ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করুন।'}}
 function login(){if($('#pw').value===S.pw){admin=true;go('admin')}else alertBox('ভুল পাসওয়ার্ড।')}
 let edit=-1;
 function addQ(){const o=[...document.querySelectorAll('.ao')].map(x=>x.value.trim()),f=o.filter(x=>x),c=f.indexOf(o[+$('#ac').value]),q=$('#aq').value.trim();if(!q||f.length<2||!o[+$('#ac').value])return alertBox('প্রশ্ন, অন্তত দুটি বিকল্প ও সঠিক উত্তর দিন।');const x=[+$('#as').value,q,f,c,$('#ae').value];edit<0?S.q.push(x):S.q[edit]=x;edit=-1;save();go('admin')}
@@ -500,7 +497,44 @@ B আজ পড়েছিস?/K হ্যাঁ।/B কী পড়েছি
 F জীবনে সবচেয়ে বড় আনন্দ কী?/A পরীক্ষার হলে গিয়ে জানা, আজ পরীক্ষা নেই! 😂`.split('\n').map(l=>l.split('/').map(p=>({S:'শিক্ষক',C:'ছাত্র',B:'বাবা',K:'ছেলে',F:'বন্ধু',A:'আমি',M:'মা',D:'ডাক্তার',R:'রোগী'})[p[0]]+': '+p.slice(2)).join('\n'));
 V.jk=()=>`<h2>মজার জোকস (${bn(JK.length)}টি)</h2>${JK.map((t,i)=>`<div class="c" style="white-space:pre-wrap"><b>${bn(i+1)}.</b> ${esc(t)}</div>`).join('')}`;
 {const o2=open_;open_=r=>r==='jokes'?go('jk'):o2(r)}
-$('#n').innerHTML=[['home','Home'],['books','Books'],['quiz','Quiz'],['calc','Calculator']].map(x=>btn(x[1],`go('${x[0]}')`)).join('');
+const chat=[];
+const bubbles=()=>chat.map(([w,t])=>`<div class="c" style="white-space:pre-wrap;${w==='u'?'margin-left:15%;border:2px solid #0f6b4f':'margin-right:8%'}"><small><b>${w==='u'?'আপনি':'🤖 শিক্ষক'}</b></small><br>${esc(t)}</div>`).join('')||'<p>যেকোনো পড়ার প্রশ্ন লিখুন।</p>';
+const draw=()=>{const l=$('#cl');if(!l)return;l.innerHTML=bubbles();$('#ak')?.scrollIntoView?.({block:'center'})};
+V.ai=()=>`<h2>🤖 AI শিক্ষক</h2><div id="cl">${bubbles()}</div><textarea id="ak" rows="2" placeholder="আপনার প্রশ্ন লিখুন"></textarea>${btn('পাঠান','ask()','p')} ${btn('নতুন চ্যাট','if(!busy){chat.length=0;draw()}')}`;
+let busy=false;
+async function ask(){const i=$('#ak'),q=i.value.trim();if(!q||busy)return;busy=true;
+const old=chat.map(([w,t])=>(w==='u'?'ছাত্র: ':'শিক্ষক: ')+t.slice(0,300)).join('\n').slice(-1000);
+i.value='';chat.push(['u',q],['a','ভাবছি…']);const m=chat.at(-1);draw();
+try{const r=await fetch('https://study-ai.riyan-98766789.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'আমি বাংলাদেশের '+S.cls+' শ্রেণির শিক্ষার্থী। মার্কডাউন ছাড়া উত্তর দাও।'+(old?'\nআগের কথা:\n'+old:'')+'\nএখনকার প্রশ্ন: '+q.slice(0,800)})});
+const d=await r.json();if(!r.ok||!d.answer)throw 0;m[1]=d.answer.replace(/\*\*|\$|^#+ */gm,'').replace(/_(\d)/g,'$1').replace(/^\s*\* +/gm,'• ')}catch(e){chat.splice(-2);if($('#ak'))$('#ak').value=q;alertBox('উত্তর পাওয়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।')}
+busy=false;draw()}
+// নিচের বাটন, পরিচয় ও ডাটাবেসের প্রশ্ন
+{const h9=V.home;V.home=()=>`<div style="text-align:right"><button onclick="go('me')">👤 আমার পরিচয়</button></div>`+h9().replace(/<button onclick="go\('(ai|sura|calc|me)'\)">.*?<\/button>/g,'')}
+const API='https://study-ai.riyan-98766789.workers.dev/';
+let cloud=S.cloud||[],apw='';
+async function getQ(){try{const d=await(await fetch(API+'?list=1')).json();if(Array.isArray(d.questions)){cloud=S.cloud=d.questions;save();return true}}catch(e){}return false}
+const sel=(id,a,v,f='')=>`<select id="${id}" ${f}>${a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+const uniq=a=>[...new Set(a)];
+let cs='',ch='';
+function chapterBox(){const b=$('#cb');if(!b)return;const m=cloud.filter(x=>x.cls===S.cls),subs=uniq(m.map(x=>x.sub));
+if(!subs.length){b.innerHTML='<p>এই শ্রেণির অধ্যায়ভিত্তিক প্রশ্ন এখনও যোগ হয়নি।</p>';return}
+if(!subs.includes(cs))cs=subs[0];const chs=uniq(m.filter(x=>x.sub===cs).map(x=>x.chapter));if(!chs.includes(ch))ch=chs[0];
+b.innerHTML=`<label>বিষয়${sel('cs',subs,cs,'onchange="cs=this.value;chapterBox()"')}</label><label>অধ্যায়${sel('ch',chs,ch,'onchange="ch=this.value"')}</label>${btn('অধ্যায়ের কুইজ শুরু','chapterStart()','p')}`}
+function chapterStart(){const p=cloud.filter(x=>x.cls===S.cls&&x.sub===cs&&x.chapter===ch).map(x=>[SUB.indexOf(x.sub),x.q,x.options,x.answer,'']);if(!p.length)return;
+for(let i=p.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}
+clearInterval(timer);Q={q:p,a:[],i:0,s:cs+' · '+ch,left:0};show()}
+{const q9=V.quiz;V.quiz=()=>{setTimeout(()=>{chapterBox();getQ().then(chapterBox)});return `<div class="c"><b>📘 অধ্যায়ভিত্তিক কুইজ (${esc(S.cls)} শ্রেণি)</b><div id="cb"></div></div>`+q9()}}
+function cloudList(){const b=$('#dl');if(!b)return;b.innerHTML=cloud.map(x=>`<p>${esc(x.cls)} · ${esc(x.sub)} · ${esc(x.chapter)}<br>${esc(x.q)} ${btn('মুছুন',`cloudDel('${esc(x.id)}')`)}</p>`).join('')||'<p>ডাটাবেসে কোনো প্রশ্ন নেই।</p>'}
+async function send(data){const m=$('#dm');apw=$('#dp').value;if(!apw){m.textContent='ডাটাবেসের পাসওয়ার্ড দিন।';return false}m.textContent='পাঠানো হচ্ছে…';
+try{const d=await(await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,password:apw})})).json();if(!d.ok){m.textContent=d.error||'হয়নি, আবার চেষ্টা করুন।';return false}
+cloud=S.cloud=d.questions;save();cloudList();m.textContent='✅ হয়েছে।';return true}catch(e){m.textContent='ইন্টারনেট দেখে আবার চেষ্টা করুন।';return false}}
+async function cloudAdd(){const o=[0,1,2,3].map(i=>$('#do'+i).value.trim()),item={cls:$('#dc').value,sub:$('#ds').value,chapter:$('#dh').value.trim(),q:$('#dq').value.trim(),options:o,answer:$('#da').selectedIndex};
+if(!item.chapter||!item.q||o.some(x=>!x)){$('#dm').textContent='সব ঘর পূরণ করুন।';return}
+if(await send({action:'add',item}))['#dq','#do0','#do1','#do2','#do3'].forEach(i=>$(i).value='')}
+function cloudDel(id){send({action:'delete',id})}
+{const a9=V.admin;V.admin=()=>{if(!admin)return a9();setTimeout(()=>{cloudList();getQ().then(cloudList)});
+return `<div class="c"><b>🌐 সবার জন্য প্রশ্ন যোগ (ডাটাবেস)</b><input id="dp" type="password" placeholder="ডাটাবেসের পাসওয়ার্ড" value="${esc(apw)}"><label>শ্রেণি${sel('dc',CL,S.cls)}</label><label>বিষয়${sel('ds',SUB,'বিজ্ঞান')}</label><input id="dh" placeholder="অধ্যায়, যেমন: অধ্যায় ৪"><input id="dq" placeholder="প্রশ্ন">${[0,1,2,3].map(i=>`<input id="do${i}" placeholder="বিকল্প ${bn(i+1)}">`).join('')}<label>সঠিক বিকল্প${sel('da',['১','২','৩','৪'])}</label>${btn('ডাটাবেসে সংরক্ষণ','cloudAdd()','p')}<p id="dm" role="status"></p><div id="dl"></div></div>`+a9()}}
+$('#n').innerHTML=[['home','Home'],['ai','AI শিক্ষক'],['sura','সূরা'],['calc','Scientific Calculator']].map(x=>btn(x[1],`go('${x[0]}')`)).join('');
 go('home');if(!mem)alertBox('এই ব্রাউজারে তথ্য সংরক্ষণ হবে না।');
 window.claude?.use?.('sample').then(s=>ai=s);
 </script><script>navigator.serviceWorker?.register('sw.js')</script></body></html>
